@@ -1,8 +1,8 @@
 <div id="post-content" class="mdl-color-text--grey-700 mdl-card__supporting-text fade out">
     <% if(theme.scheme === 'Paradox') { %>
         <%- page.content %>
-        <% if (page.hide_license !== true && theme.license || page.license) { %>
-                <blockquote style="margin: 2em 0 0;padding: 0.5em 1em;border-left: 3px solid #F44336;background-color: #F5F5F5;list-style: none;">
+        <% if (page.hide_license !== true && (theme.license || page.license)) { %>
+                <blockquote class="post-license">
                     <p><strong>
                         <% if (page.license) { %>
                             <%- page.license %>
@@ -18,11 +18,11 @@
 
     <% if(theme.scheme === 'Isolation') { %>
         <div class="post-content_wrapper">
-            <p class="post-title">
-                <%- page.title %>
-            </p>
+            <h1 class="post-title">
+                <%= page.title %>
+            </h1>
             <%- page.content %>
-            <% if (page.license || theme.license) { %>
+            <% if (page.hide_license !== true && (page.license || theme.license)) { %>
                 <blockquote>
                     <p>
                         <% if (page.license) { %>

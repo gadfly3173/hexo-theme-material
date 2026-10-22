@@ -2,7 +2,7 @@
 
     <!-- Author Avatar -->
     <div id="author-avatar">
-        <img src="<%- url_for(theme.img.avatar) %>" width="44px" height="44px" alt="Author Avatar"/>
+        <img src="<%= resource_url(theme.img.avatar) %>" width="44px" height="44px" alt="<%= config.author %>'s avatar"/>
     </div>
     <!-- Author Name & Date -->
     <div>

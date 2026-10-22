@@ -111,6 +111,19 @@ Thanks jsDelivr for providing MaterialCDN service.
 
 [`https://cdn.jsdelivr.net/gh/bollnh/hexo-theme-material/source/`](https://cdn.jsdelivr.net/gh/bollnh/hexo-theme-material/source/)
 
+## 开发检查
+
+使用 Node.js 24，在主题目录执行：
+
+```bash
+npm ci
+npm run check
+```
+
+检查包含 EJS 模板、YAML、第一方 JavaScript 及 41 项逻辑回归，并检查核心逻辑覆盖率。`npm run lint` 只检查；`npm run lint:fix` 明确执行自动修复。
+
+主题 Actions 位于 `.github/workflows/check.yml`，用于独立主题仓库。整体复制主题时请包含隐藏文件，无需复制博客站点的配置、文章或根目录工具。实际博客的构建及浏览器回归由站点项目单独执行。
+
 ## 渲染
 
 ![Materia-overview-tiny.png](https://i.loli.net/2017/09/28/59cccb0b25520.png)

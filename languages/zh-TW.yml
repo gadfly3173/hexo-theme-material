@@ -2,6 +2,21 @@ sidebar:
     homepage: "首頁"
     archive: "過往"
     article_num: "文章總數"
+collection:
+    timeline: 時間線
+    tags: 標籤雲
+    links: 友情連結
+    years: 按年份瀏覽
+    posts_count: '%d 篇文章'
+    tags_count: '%d 個標籤'
+    links_count: '%d 位朋友'
+    empty_posts: 暫無文章。
+    empty_tags: 暫無標籤。
+    empty_links: 暫無友情連結。
+    previous_page: 上一頁
+    next_page: 下一頁
+    back_to_top: 返回頂部
+    skip_to_content: 跳到內文
 post:
     visitor: "訪客"
     views: "瀏覽量"

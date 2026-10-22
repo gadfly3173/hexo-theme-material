@@ -1,55 +1,33 @@
-<% if( (page.current === 1) && (is_home()) ) { %>
-<script type="application/ld+json">
-{
-    "@context": "http://schema.org",
-    "@type": "Website",
-    "publisher": {
-        "@type": "Organization",
-        "name": "<%= config.title %>",
-        "logo": "<%= theme.head.high_res_favicon %>"
-    },
-    "url": "<%- config.url %>",
-    "image": {
-        "@type": "ImageObject",
-        "url": "<%= theme.head.apple_touch_icon %>"
-    },
-    "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "<%= config.url %>"
-    },
-    "description": "<%= config.description %>"
-}
-</script>
-<% } %>
-
-<% if( (is_post()) ) { %>
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "mainEntityOfPage": "<%- config.url + url_for(path) %>",
-    "headline": "<%- page.title %>",
-    "datePublished": "<%= page.date %>",
-    "dateModified": "<%= page.updated %>",
-    "author": {
-        "@type": "Person",
-        "name": "<%= config.author %>",
-        "image": {
-            "@type": "ImageObject",
-            "url": "<%= theme.img.avatar %>"
-        },
-        "description": "<%- config.description %>",
-    },
-    "publisher": {
-        "@type": "Organization",
-        "name": "<%= config.title %>",
-        "logo": {
-            "@type":"ImageObject",
-            "url": "<%= theme.head.high_res_favicon %>"
-        }
-    },
-    "keywords": "<% if(page.tags && page.tags.each) { page.tags.each(function(tag) { %><%- ',' + tag.name %><% })} %><%= theme.head.keywords %>",
-    "description": "<% if(page.description) { %><%= page.description %><% } else if(page.excerpt){ %><%= strip_html(page.excerpt).replace(/^s*/, '').replace(/s*$/, '') %><% } else if (config.description){ %><%= config.description %><% } %>",
-}
-</script>
+<%
+    const publisher = {
+        '@type': 'Organization', name: config.title,
+        logo: { '@type': 'ImageObject', url: absolute_url(theme.head.high_res_favicon) }
+    };
+    function isoDate(value) {
+        if (!value) return undefined;
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
+    }
+    let metadata;
+    if (page.current === 1 && is_home()) {
+        metadata = {
+            '@context': 'https://schema.org', '@type': 'WebSite', publisher,
+            url: absolute_url(''), description: config.description,
+            image: absolute_url(theme.head.apple_touch_icon),
+            mainEntityOfPage: { '@type': 'WebPage', '@id': absolute_url('') }
+        };
+    } else if (is_post()) {
+        metadata = {
+            '@context': 'https://schema.org', '@type': 'BlogPosting', publisher,
+            mainEntityOfPage: absolute_url(page.path), headline: page.title,
+            datePublished: isoDate(page.date), dateModified: isoDate(page.updated || page.date),
+            author: { '@type': 'Person', name: config.author, image: absolute_url(theme.img.avatar) },
+            image: absolute_url(page.thumbnail || theme.head.high_res_favicon),
+            keywords: page.tags && page.tags.map ? page.tags.map(tag => tag.name).join(', ') : theme.head.keywords,
+            description: page.description || (page.excerpt && strip_html(page.excerpt).trim()) || config.description
+        };
+    }
+%>
+<% if (metadata) { %>
+<script type="application/ld+json"><%- json_script(metadata) %></script>
 <% } %>

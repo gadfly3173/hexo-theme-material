@@ -20,7 +20,7 @@
 
         <!-- Custom thumbnail -->
         <div class="post_thumbnail-custom">
-            <img src="<%= post.thumbnail %>">
+            <img src="<%= resource_url(post.thumbnail) %>" alt="<%= post.title %>" loading="lazy">
     <% } %>
         </div>
 
@@ -33,11 +33,7 @@
 
         <!-- Post Excerpt -->
         <p class="post_entry-excerpt">
-            <%if(post.excerpt) {%>
-                <%- strip_html(post.excerpt) %>
-            <%}else{%>
-                <%- strip_html(truncate(post.content,{length: theme.reading.entry_excerpt })) %>
-            <%}%>
+            <%= post_excerpt(post, theme.reading.entry_excerpt) %>
             &nbsp;&nbsp;&nbsp;
             <span>
                 <a href="<%= url_for(post.path) %>" target="_self"><%= __('post.continue') %></a>

@@ -1,14 +1,18 @@
 <!DOCTYPE html>
-<html style="display: none;" <% if(config.language !== null) { %>lang="<%- config.language.substring(0,2) %>"<% } %>>
+<html <% if(config.language) { %>lang="<%= config.language %>"<% } %>>
     <%- partial('_partial/head') %>
 
     <% if(page.layout === 'gallery') { %>
         <!-- Single Gallery Page -->
         <%- partial('_widget/page-gallery') %>
     <% } else { %>
-        <body id="scheme-<%= theme.scheme %>" class="lazy" data-theme="<%= theme.default_theme_color %>">
-            <canvas id="tinyball-canvas" style="position:fixed;z-index:-99;display:block;">你这是什么垃圾浏览器，这都不能显示(╯‵□′)╯︵┻━┻</canvas>
-            <%- jsLsload({path:('js/tiniballs.js'),key:'tiniballs_js'}) %>
+        <body id="scheme-<%= theme.scheme %>" class="lazy" data-page-layout="<%= page.layout || 'index' %>" data-theme="<%= theme.default_theme_color %>" data-theme-mode="<%= theme.default_theme_color %>" data-default-theme="<%= theme.default_theme_color %>">
+            <a class="skip-link" href="#main"><%= __('collection.skip_to_content') %></a>
+            <%- themeScript('theme.js') %>
+            <% if (theme.js_effect.particles !== false) { %>
+            <canvas id="tinyball-canvas" aria-hidden="true" style="position:fixed;z-index:-99;display:block;pointer-events:none;"></canvas>
+            <%- jsLsload({path:'js/tiniballs.js',key:'tiniballs_js'}) %>
+            <% } %>
             <div class="material-layout  mdl-js-layout has-drawer is-upgraded">
                 <% if(theme.scheme === 'Isolation') { %>
                     <!-- Isolation Header -->
@@ -16,14 +20,14 @@
                 <% } %>
 
                 <!-- Main Container -->
-                <main class="material-layout__content" id="main">
+                <main class="material-layout__content" id="main" tabindex="-1">
 
                     <!-- Top Anchor -->
                     <div id="top"></div>
 
                     <% if(theme.scheme === 'Paradox') { %>
                         <!-- Hamburger Button -->
-                        <button class="MD-burger-icon sidebar-toggle">
+                        <button class="MD-burger-icon sidebar-toggle" aria-label="打开侧栏" aria-controls="sidebar" aria-expanded="false">
                             <span id="MD-burger-id" class="MD-burger-layer"></span>
                         </button>
                     <% } %>
@@ -32,6 +36,7 @@
 
                     <% if(theme.scheme === 'Paradox') { %>
                         <%- partial('_partial/sidebar') %>
+                        <%- themeScript('navigation.js') %>
                     <% } %>
 
                     <% if( (theme.scheme === 'Paradox') && (is_post() || is_home() || is_archive() || is_category() || (page.totop === true) ) ) { %>

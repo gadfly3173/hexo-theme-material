@@ -8,7 +8,7 @@
                     var fd = new Date();
                     document.write(fd.getFullYear());
                 </script>
-                &nbsp;<%- config.title %>
+                &nbsp;<%= config.title %>
             </div>
             <!--
             I'm glad you use this theme, the development is no so easy, I hope you can keep the copyright.
@@ -52,7 +52,7 @@
             <!-- Pages  -->
             <% for (var i in theme.sidebar.pages) { %>
                 <span class="header-nav-item">
-                    <a href="<%= theme.sidebar.pages[i].link || '#' %>" title="<%= i %>">
+                    <a href="<%= url_for(theme.sidebar.pages[i].link || '#') %>" title="<%= i %>">
                         <span><%= i %></span>
                     </a>
                 </span>

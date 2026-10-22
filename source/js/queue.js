@@ -13,6 +13,7 @@ function Queue() {
     }
     if (typeof element === 'function') {
       this.dataStore.push(element);
+      setTimeout(() => this.execNext(), 0);
     } else {
       console.log('You must offer a function.');
     }

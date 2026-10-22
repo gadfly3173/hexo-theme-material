@@ -1,0 +1,15 @@
+collection:
+    timeline: Timeline
+    tags: Tags
+    links: Friends
+    years: Browse by year
+    posts_count: '%d posts'
+    tags_count: '%d tags'
+    links_count: '%d friends'
+    empty_posts: No posts yet.
+    empty_tags: No tags yet.
+    empty_links: No friends yet.
+    previous_page: Previous page
+    next_page: Next page
+    back_to_top: Back to top
+    skip_to_content: Skip to content

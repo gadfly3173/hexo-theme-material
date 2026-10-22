@@ -2,6 +2,21 @@ sidebar:
     homepage: "主页"
     archive: "归档"
     article_num: "文章总数"
+collection:
+    timeline: 时间线
+    tags: 标签云
+    links: 友情链接
+    years: 按年份浏览
+    posts_count: '%d 篇文章'
+    tags_count: '%d 个标签'
+    links_count: '%d 位朋友'
+    empty_posts: 暂无文章。
+    empty_tags: 暂无标签。
+    empty_links: 暂无友情链接。
+    previous_page: 上一页
+    next_page: 下一页
+    back_to_top: 返回顶部
+    skip_to_content: 跳到正文
 post:
     visitor: "访客"
     views: "浏览量"

@@ -1,41 +1,43 @@
 <% if(theme.vendors.materialcdn) { %>
     <link rel="stylesheet" href="<%= theme.vendors.materialcdn + '/css/gallery.min.css' %>">
 <% } else { %>
-    <link rel="stylesheet" href="<%= url_for('css/gallery.min.css') %>">
+    <%- cssLsload('css/gallery.min.css') %>
 <% } %>
+<%- cssLsload('css/gallery-native.css') %>
 
 <body>
+    <a class="skip-link" href="#main"><%= __('collection.skip_to_content') %></a>
     <!-- Wrapper -->
     <div id="wrapper">
 
         <!-- Header -->
         <header id="header">
             <h1>
-                <a href="<%= config.root %>"><strong><%- config.title %></strong></a> - <%= page.title %>
+                <a href="<%= config.root %>"><strong><%= config.title %></strong></a> - <%= page.title %>
             </h1>
             <nav>
                 <ul>
-                    <li>
+                    <% if (theme.gallery.panel_show === true) { %><li>
                         <a href="#footer" class="icon fa-info-circle">
-                            ©&nbsp;<%- config.author %>
+                            ©&nbsp;<%= config.author %>
                         </a>
-                    </li>
+                    </li><% } %>
                 </ul>
             </nav>
         </header>
 
         <!-- Main -->
-        <div id="main">
+        <main id="main" tabindex="-1">
             <% if (site.data.gallery) { %>
                 <% for (var i in site.data.gallery) { %>
                     <article class="thumb">
-                        <a href="<%= site.data.gallery[i].full_link %>" class="image lazy" data-original="<%= site.data.gallery[i].thumb_link %>"><img class="lazy" data-original="<%= site.data.gallery[i].thumb_link %>" alt="<%= i %>" /></a>
+                        <a href="<%= resource_url(site.data.gallery[i].full_link) %>" class="image"><img src="<%= resource_url(site.data.gallery[i].thumb_link) %>" alt="<%= i %>" width="800" height="450" loading="lazy" decoding="async" /></a>
                         <h2><%= i %></h2>
                         <p><%= site.data.gallery[i].descr %></p>
                     </article>
                 <% } %>
             <% } %>
-        </div>
+        </main>
         <!-- Footer -->
         <% if(theme.gallery.panel_show === true) { %>
         <footer id="footer" class="panel">
@@ -57,13 +59,13 @@
                 <h2><%= theme.gallery.right_title %></h2>
                 <form method="post" action="https://formspree.io/<%= theme.sns.email %>">
                   <div class="field half first">
-                    <input type="text" id="Name" name="name" placeholder="Name" />
+                    <input type="text" id="Name" name="name" placeholder="Name" aria-label="Name" autocomplete="name" />
                   </div>
                   <div class="field half">
-                    <input pattern="[a-z,0-9,@,.,-,_]*" type="text" id="Email" name="_replyto" placeholder="Email" />
+                    <input type="email" id="Email" name="_replyto" placeholder="Email" aria-label="Email" autocomplete="email" />
                   </div>
                   <div class="field">
-                    <textarea id="note" name="message" rows="4" placeholder="Message"></textarea>
+                    <textarea id="note" name="message" rows="4" placeholder="Message" aria-label="Message"></textarea>
                   </div>
                   <ul class="actions">
                     <li><input type="submit" value="Send" class="special" /></li>
@@ -80,30 +82,12 @@
     </div>
 
     <!-- Scripts -->
-    <% if(theme.vendors.materialcdn) { %>
-        <script src="<%= theme.vendors.materialcdn + '/js/gallery/gallery.min.js' %>"></script>
-    <% } else { %>
-        <script src="<%= url_for('js/gallery/gallery.min.js') %>"></script>
-    <% } %>
-
-    <% if(theme.vendors.materialcdn) { %>
-        <%- jsLsload({path:(theme.vendors.materialcdn + '/js/lazyload.min.js'),key:'lazyload_js'}) %>
-    <% } else { %>
-        <%- jsLsload({path:('js/lazyload.min.js'),key:'lazyload_js'}) %>
-    <% } %>
+    <%- jsLsload({path:'js/vendor/gallery.js',key:'gallery_plugins'}) %>
+    <%- jsLsload({path:'js/gallery.js',key:'gallery_app'}) %>
 
     <script>
-        queue.offer(function(){
-            $('.lazy').lazyload({
-              effect: 'fadeIn',
-              event: 'scrollstop'
-            });
-        })
-        <!-- Start Queue -->
-        $(document).ready(function(){
-            setInterval(function(){
-                queue.execNext();
-            },200);
+        document.querySelectorAll('script[type="text/ls-javascript"]').forEach(function(script) {
+            lsloader.runInlineScript(script.id, script.id);
         });
     </script>
 </body>

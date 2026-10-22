@@ -1,219 +1,71 @@
-<!-- Import JS File -->
-<% if(theme.vendors.materialcdn) { %>
-    <%- jsLsload({path:(theme.vendors.materialcdn + '/js/lazyload.min.js'),key:'lazyload_js'}) %>
-<% } else { %>
-    <%- jsLsload({path:('js/lazyload.min.js'),key:'lazyload_js'}) %>
-<% } %>
-
-<% if(theme.vendors.materialcdn) { %>
-    <%- jsLsload({path:(theme.vendors.materialcdn + '/js/js.js'),key:'js_js'}) %>
-<% } else { %>
-    <%- jsLsload({path:('js/js.js'),key:'js_js'}) %>
-<% } %>
-
+<%- jsLsload({path: theme.vendors.materialcdn ? theme.vendors.materialcdn + '/js/lazyload.min.js' : 'js/vendor/lazyload.min.js', key:'lazyload_js', fallback:'js/vendor/lazyload.min.js'}) %>
+<%- jsLsload({path:'js/vendor/material-bootstrap.js',key:'legacy_ui'}) %>
+<%- jsLsload({path:'js/site.js',key:'site_js'}) %>
 <%- partial('_widget/nprogress') %>
 
-<% if( theme.js_effect.smoothscroll === true ) { %>
-    <% if(theme.vendors.materialcdn) { %>
-        <%- jsLsload({path:(theme.vendors.materialcdn + '/js/smoothscroll.min.js'),key:'sm_js'}) %>
-    <% } else { %>
-        <%- jsLsload({path:('js/smoothscroll.min.js'),key:'sm_js'}) %>
-    <% } %>
+<% if (theme.js_effect.smoothscroll === true) { %>
+    <%- jsLsload({path: theme.vendors.materialcdn ? theme.vendors.materialcdn + '/js/smoothscroll.min.js' : 'js/vendor/smoothscroll.min.js', key:'sm_js',fallback:'js/vendor/smoothscroll.min.js'}) %>
 <% } %>
-
 <%- partial('_partial/footer-option') %>
 
-<% if( (page.current === 1) && (is_home()) ) { %>
-    <!-- Swiftye -->
-    <% if( theme.search.use === 'swiftype' ) { %>
-        <%- partial('_widget/search-swiftype-js') %>
-    <% } %>
-
-    <!-- Local Search-->
-    <% if( theme.search.use === 'local' ) { %>
-        <%- partial('_widget/search-local-js') %>
-
-        <script type="text/ls-javascript" id="search-input-script">
-            var inputArea = document.querySelector('#search');
-            var getSearchFile = function() {
-                var path = '<%= config.search.path %>';
-                searchFunc(path, 'search', 'local-search-result');
-            }
-
-            if(inputArea) {
-                inputArea.onfocus = function() {
-                    getSearchFile();
-                }
-            }
-        </script>
-    <% } %>
+<% if (theme.search.use === 'swiftype' && is_home() && page.current === 1) { %>
+    <%- partial('_widget/search-swiftype-js') %>
+<% } %>
+<% if (theme.search.use === 'local') { %>
+    <script defer src="<%= asset_url('js/search.js') %>"></script>
 <% } %>
 
-<!-- UC Browser Compatible -->
-<!-- <script>
-	var agent = navigator.userAgent.toLowerCase();
-	if(agent.indexOf('ucbrowser')>0) {
-		document.write('<%- css("css/uc").trim() %>');
-	   alert('由于 UC 浏览器使用极旧的内核，而本网站使用了一些新的特性。\n为了您能更好的浏览，推荐使用 Chrome 或 Firefox 浏览器。');
-	}
-</script> -->
-
-<!-- Import prettify js  -->
-<% if (theme.prettify.enable){ %>
-    <% if ( (is_post()) ) { %>
-        <% if(theme.vendors.prettify) { %>
-            <%- jsLsload({path:(theme.vendors.prettify),key:'prettify_js'}) %>
-        <% } else if(theme.vendors.materialcdn) { %>
-            <%- jsLsload({path:(theme.vendors.materialcdn + '/js/prettify.min.js'),key:'prettify_js'}) %>
-        <% } else { %>
-            <%- jsLsload({path:('js/prettify.min.js'),key:'prettify_js'}) %>
-        <% } %>
-    <% } %>
+<% if (theme.prettify.enable && is_post()) { %>
+    <%- jsLsload({path:theme.vendors.prettify || (theme.vendors.materialcdn ? theme.vendors.materialcdn + '/js/prettify.min.js' : 'js/vendor/prettify.min.js'),key:'prettify_js',fallback:'js/vendor/prettify.min.js'}) %>
 <% } %>
 <% if (theme.hanabi.enable) { %>
-    <% if(theme.vendors.materialcdn) { %>
-        <%- jsLsload({path:(theme.vendors.materialcdn + '/js/hanabi-browser-bundle.min.js'),key:'hanabi'}) %>
-    <% } else { %>
-        <%- jsLsload({path:('js/hanabi-browser-bundle.min.js'),key:'hanabi'}) %>
-    <% } %>
+    <%- jsLsload({path:theme.vendors.materialcdn ? theme.vendors.materialcdn + '/js/hanabi-browser-bundle.min.js' : 'js/vendor/hanabi-browser-bundle.min.js',key:'hanabi',fallback:'js/vendor/hanabi-browser-bundle.min.js'}) %>
 <% } %>
 
-<!-- Window Load -->
-<!-- add class for prettify -->
 <script type="text/ls-javascript" id="window-load">
-    $(window).on('load', function() {
-        // Post_Toc parent position fixed
-        $('.post-toc-wrap').parent('.mdl-menu__container').css('position', 'fixed');
-    });
-
-    <% if (theme.prettify.enable) { %>
-        <% if ( (is_post()) ) { %>
-            $(function() {
-                // 标记非 mermaid 的 pre，避免 prettify 处理 mermaid 代码块
-                $('pre:not([data-language="mermaid"])').addClass('prettyprint linenums').attr('style', 'overflow:auto;');
-                prettyPrint();
-                // prettify 执行后清理 mermaid 代码块上残留的 token span
-                $('pre[data-language="mermaid"] code.language-mermaid span.token').each(function() {
-                    $(this).replaceWith(document.createTextNode($(this).text()));
-                });
-                $('pre[data-language="mermaid"] .line-numbers-rows').remove();
-                $('pre[data-language="mermaid"] code.language-mermaid').removeAttr('aria-hidden');
-                })
-        <% } %>
+    <% if (theme.prettify.enable && is_post()) { %>
+    if (window.jQuery && window.prettyPrint) {
+        $('pre:not(.language-mermaid):not([data-language="mermaid"])').addClass('prettyprint linenums');
+        prettyPrint();
+    }
     <% } %>
     <% if (theme.hanabi.enable) { %>
-        <% if (!theme.hanabi.includeDefaultColors) { %>
-            HanabiBrowser.clearColors();
-        <% } %>
+    if (window.HanabiBrowser) {
+        <% if (!theme.hanabi.includeDefaultColors) { %>HanabiBrowser.clearColors();<% } %>
         <% if (theme.hanabi.customColors) { %>
-            <% if (typeof theme.hanabi.customColors === 'string') { %>
-                HanabiBrowser.putColor('<%= theme.hanabi.customColors %>');
-            <% } else { %>
-                <% theme.hanabi.customColors.forEach(function(elements) { %>
-                    HanabiBrowser.putColor('<%= elements %>');
-                <% }); %>
-            <% } %>
+        <%- json_script([].concat(theme.hanabi.customColors)) %>.forEach(function(color) { HanabiBrowser.putColor(color); });
         <% } %>
-        HanabiBrowser.start('pre code',<%= theme.hanabi.line_number %>);
+        HanabiBrowser.start('pre:not(.language-mermaid) code:not(.language-mermaid)', <%= !!theme.hanabi.line_number %>);
+    }
     <% } %>
 </script>
 
-<!-- Mermaid Load -->
-<% if (is_post()) { %>
-    <% if(theme.vendors.materialcdn) { %>
-        <%- jsLsload({path:(theme.vendors.materialcdn + '/js/mermaid.min.js'),key:'mermaid_js'}) %>
-    <% } else { %>
-        <%- jsLsload({path:('js/mermaid.min.js'),key:'mermaid_js'}) %>
-    <% } %>
-    <script type="text/ls-javascript" id="mermaid-init">
-        $(function() {
-            // Since mermaid is excluded from prismjs preprocess (see _config.yml exclude_languages),
-            // code blocks are pure text inside <pre><code>, no span cleanup needed.
-            window.renderMermaidDiagrams = function() {
-                var isDark = document.body.getAttribute('data-theme') === 'dark';
-                mermaid.initialize({
-                    theme: isDark ? 'dark' : 'default',
-                    securityLevel: 'loose',
-                    sequence: {
-                        showActivation: false,
-                    },
-                });
-                mermaid.init(undefined, $('pre.language-mermaid > code'));
-            };
-            window.renderMermaidDiagrams();
-
-            // Re-render when theme changes
-            var origTinyBallSwitchTheme = window.tinyBallSwitchTheme;
-            window.tinyBallSwitchTheme = function(dark) {
-                if (origTinyBallSwitchTheme) origTinyBallSwitchTheme(dark);
-                // Remove existing mermaid SVGs before re-init
-                $('pre.language-mermaid > code').each(function() {
-                    if (this.nextElementSibling && this.nextElementSibling.classList.contains('mermaid')) {
-                        $(this.nextElementSibling).remove();
-                    }
-                });
-                window.renderMermaidDiagrams();
-            };
-        });
-    </script>
+<% if (/<(?:pre|code|div)\b[^>]*(?:class=["'][^"']*\b(?:language-mermaid|mermaid)\b|data-language=["']mermaid)/i.test(page.content || '')) { %>
+    <script id="material-diagrams" defer src="<%= asset_url('js/diagrams.js') %>" data-src="<%= asset_url('js/vendor/mermaid.min.js') %>"></script>
 <% } %>
-
-<!-- MathJax Load-->
-<% if (page.mathjax) { %>
-    <%- partial('_widget/mathjax') %>
-<% } %>
+<% if (page.mathjax) { %><%- partial('_widget/mathjax') %><% } %>
 
 <script type="text/ls-javascript" id="lazy-load">
-    // Offer LazyLoad
-    queue.offer(function(){
-        $('.lazy').lazyload({
-            effect : 'show'
-        });
-    });
-
-    // Start Queue
-    $(document).ready(function(){
-        setInterval(function(){
-            queue.execNext();
-        },200);
-    });
+    if (window.jQuery && $.fn.lazyload) {
+        $('.lazy').lazyload({ effect: 'show' });
+    }
+    <% if(theme.background.bing.enable) { %>
+    document.body.style.backgroundImage = 'url(https://api.i-meto.com/bing?<%= theme.background.bing.parameter %>)';
+    <% } %>
 </script>
-
-<!-- Bing Background -->
-<% if(theme.background.bing.enable) { %>
-<script type="text/ls-javascript" id="Bing-Background-script">
-    queue.offer(function(){
-        $('body').attr('data-original', 'https://api.i-meto.com/bing?<%= theme.background.bing.parameter %>');
-    });
-</script>
-<% } %>
-
-<!-- Custom Footer -->
 
 <% if (site.data.footer) { %>
-    <% for (var i in site.data.footer) { %>
-        <%- site.data.footer[i] %>
-    <% } %>
+    <% for (var i in site.data.footer) { %><%- site.data.footer[i] %><% } %>
 <% } %>
 
 <script>
-    var copyrightNow = new Date().getFullYear();
-    var textContent = document.querySelector('span[year]')
-
-    copyrightSince = <% if(theme.copyright_since) { %><%= theme.copyright_since %><% } else { %>0000<% } %>;
-    if (copyrightSince === copyrightNow||copyrightSince === 0000) {
-        textContent.textContent = copyrightNow
-    } else {
-        textContent.textContent = copyrightSince + ' - ' + copyrightNow
-    }
-
-    (function(){
-        var scriptList = document.querySelectorAll('script[type="text/ls-javascript"]')
-
-        for (var i = 0; i < scriptList.length; ++i) {
-            var item = scriptList[i];
-            lsloader.runInlineScript(item.id,item.id);
-        }
-    })()
-    console.log('\n %c © Material Theme | Version: 1.5.7 | https://github.com/gadfly3173/hexo-theme-material %c \n', 'color:#455a64;background:#e0e0e0;padding:5px 0;border-top-left-radius:5px;border-bottom-left-radius:5px;', 'color:#455a64;background:#e0e0e0;padding:5px 0;border-top-right-radius:5px;border-bottom-right-radius:5px;');
+    (function() {
+        var now = new Date().getFullYear();
+        var since = <%- json_script(theme.copyright_since || 0) %>;
+        var target = document.querySelector('span[year]');
+        if (target) target.textContent = !since || since === now ? now : since + ' - ' + now;
+        document.querySelectorAll('script[type="text/ls-javascript"]').forEach(function(item) {
+            lsloader.runInlineScript(item.id, item.id);
+        });
+    })();
 </script>

@@ -4,10 +4,8 @@
     <!-- Pic & Slogan -->
     <div id="daily-pic-container" class="mdl-card__media mdl-color-text--grey-50">
         <script>
-          $(window).load(function() {
-            const container = document.getElementById('daily-pic-container');
-            container.style.backgroundImage = 'url(<%- theme.img.daily_pic %>)';
-          });
+          document.getElementById('daily-pic-container').style.backgroundImage =
+            'url(' + <%- json_script(url_for(theme.img.daily_pic)) %> + ')';
         </script>
         <p class="index-top-block-slogan">
           <a href="<%= theme.url.daily_pic %>">

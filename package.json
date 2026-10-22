@@ -2,10 +2,16 @@
   "name": "hexo-material",
   "version": "1.5.7",
   "description": "Material Design Theme for Hexo",
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\"",
+    "test": "node --test test/*.test.cjs",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=scripts/**/*.js --test-coverage-include=source/js/lsloader.js --test-coverage-include=source/js/theme.js --test-coverage-include=source/js/navigation.js --test-coverage-include=source/js/search.js --test-coverage-include=source/js/diagrams.js --test-coverage-include=source/js/tiniballs.js --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 test/*.test.cjs",
+    "check": "npm run lint && npm run test:coverage",
     "setup": "npm install",
-    "lint": "npm run setup && bash lint.sh"
+    "lint": "node tools/check.cjs",
+    "lint:fix": "node tools/check.cjs --fix"
   },
   "repository": {
     "type": "git",
@@ -22,11 +28,15 @@
     "url": "https://github.com/gadfly3173/hexo-theme-material/issues"
   },
   "homepage": "https://github.com/gadfly3173/hexo-theme-material#readme",
+  "dependencies": {
+    "entities": "^4.5.0",
+    "hexo-util": "^2.7.0"
+  },
   "devDependencies": {
-    "ejs-lint": "^2.0.1",
-    "eslint": "^8.57.0",
-    "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-plugin-import": "^2.29.1",
-    "sass-lint": "^1.13.1"
+    "ejs": "^3.1.10",
+    "eslint": "^8.57.1",
+    "hexo": "^8.1.2",
+    "js-yaml": "^4.1.1",
+    "jsdom": "^30.1.3"
   }
 }

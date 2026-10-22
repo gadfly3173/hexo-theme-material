@@ -1,12 +1,22 @@
 [data-theme='dark'] {
-  --card-background: #222425
-  --default-text: #bebebe
-  --default-line: #44484b
+  --card-background: #424242
+  --default-text: rgba(255, 255, 255, .87)
+  --default-line: rgba(255, 255, 255, .12)
+  --post-quote-text: var(--default-text)
+  --post-quote-border: rgba(255, 255, 255, .38)
+  --post-license-background: #303030
+  --post-license-link: #80deea
   --scrollbar-background: #2a2c2d
   --table-border: #444
   --table-header-bg: #333
   --table-row-bg: #2a2c2d
   --table-row-alt-bg: #353739
+  #post-content blockquote :not(pre) > code:not([class*='language-']),
+  #post-content blockquote tt {
+    // Keep quoted inline code readable without changing syntax highlighting.
+    color: inherit
+    background-color: rgba(255, 255, 255, .08)
+  }
   &::-webkit-scrollbar {
     background-color: var(--scrollbar-background)
     color: #a7a096
@@ -81,7 +91,7 @@
   textarea,
   select,
   button {
-    background-color: #424242
+    background-color: #303030
     color: rgba(222, 220, 217, 0.87)
   }
   img {
@@ -114,7 +124,7 @@
     color: #cbc7c3 !important
   }
   .mdl-color-text--grey-700 {
-    color: #a79f96 !important
+    color: var(--default-text) !important
   }
   .mdl-menu__outline {
     border-color: initial
@@ -132,33 +142,6 @@
     &:active {
       background-color: #333537
     }
-  }
-  #md-timeline::before {
-    background-color: rgb(49, 52, 53)
-  }
-  .md-timeline-content {
-    background-color: var(--card-background)
-    box-shadow: rgb(13 13 13 / 75%) 0px 4px 15px 0px
-    &::before {
-      border-color: transparent #383c3d transparent transparent
-    }
-  }
-  .md-timeline-date.blue {
-    background-color: #163651
-    box-shadow: rgb(13 13 13 / 75%) 0px 4px 15px 0px
-  }
-  .md-date {
-    color: #dedcd9
-  }
-  .md-links-item {
-    background-color: var(--card-background)
-    box-shadow: rgb(13 13 13 / 14%) 0px 2px 2px 0px, rgb(13 13 13 / 20%) 0px 3px 1px -2px, rgb(13 13 13 / 12%) 0px 1px 5px 0px
-  }
-  .md-links a {
-    color: #c1bcb6
-  }
-  .material-tagscloud a {
-    filter: invert(1)
   }
   .material-layout .material-post > .material-nav,
   .material-layout .material-index > .material-nav,
@@ -250,6 +233,7 @@
   }
   #local-search-result {
     background-color: var(--card-background)
+    color: var(--default-text)
     box-shadow: rgb(13 13 13 / 16%) 0px 2px 5px 0px, rgb(13 13 13 / 12%) 0px 2px 10px 0px
     ul li {
       border-top-color: #414548

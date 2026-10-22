@@ -2,6 +2,11 @@
 
 <!-- Other Styles -->
 <style>
+  :root {
+    --material-primary: <%= theme.uiux.theme_color %>;
+    --material-primary-dark: <%= theme.uiux.theme_sub_color || theme.uiux.theme_color %>;
+    --material-link: <%= theme.uiux.hyperlink_color %>;
+  }
   body, html {
     font-family: <%- theme.fonts.family %>;
     overflow-x: hidden !important;
@@ -117,10 +122,21 @@
       }
 
       .fade.out{
-        opacity: 0;
+        opacity: 1;
       }
     </style>
 <% } %>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
 
 <!-- Import Font -->
 <%- partial('_partial/config_font') %>

@@ -26,7 +26,7 @@
         </button>
         <ul class="mdl-menu mdl-js-menu mdl-menu--bottom-right" for="show-pages-button">
             <% for (var i in theme.sidebar.pages) { %>
-                <a class="index_share-link" href="<%= theme.sidebar.pages[i].link || '#' %>" title="<%= i %>">
+                <a class="index_share-link" href="<%= url_for(theme.sidebar.pages[i].link || '#') %>" title="<%= i %>">
                     <li class="mdl-menu__item mdl-js-ripple-effect">
                         <%= i %>
                     </li>
@@ -60,7 +60,7 @@
             <% } %>
 
             <% if(theme.sns_share.weibo === true) { %>
-                <a class="index_share-link" href="http://service.weibo.com/share/share.php?appkey=&title=<%= config.title %>&url=<%- config.url %>&pic=<%- config.url + theme.head.favicon %>&searchPic=false&style=simple" target="_blank">
+                <a class="index_share-link" href="http://service.weibo.com/share/share.php?appkey=&title=<%= config.title %>&url=<%- config.url %>&pic=<%- absolute_url(theme.head.favicon) %>&searchPic=false&style=simple" target="_blank">
                     <li class="mdl-menu__item mdl-js-ripple-effect">
                         <%= __('share.toWeibo') %>
                     </li>
@@ -100,7 +100,7 @@
             <% } %>
 
             <% if(theme.sns_share.qq === true) { %>
-                <a class="post_share-link" href="http://connect.qq.com/widget/shareqq/index.html?site=<%= config.title %>&title=<%= config.title %>&summary=<%= config.description %>&pics=<%- config.url + theme.head.favicon %>&url=<%- config.url %>" target="_blank">
+                <a class="post_share-link" href="http://connect.qq.com/widget/shareqq/index.html?site=<%= config.title %>&title=<%= config.title %>&summary=<%= config.description %>&pics=<%- absolute_url(theme.head.favicon) %>&url=<%- config.url %>" target="_blank">
                     <li class="mdl-menu__item">
                         <%= __('share.toQQ') %>
                     </li>

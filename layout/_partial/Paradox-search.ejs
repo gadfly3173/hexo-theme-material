@@ -36,9 +36,9 @@
         </label>
 
         <form autocomplete="off" id="search-form" class="mdl-textfield__expandable-holder">
-            <input type="text" id="search" class="form-control mdl-textfield__input search-input" name="q" results="0" placeholder=""/>
+            <input type="search" aria-label="搜索文章" aria-controls="local-search-result" data-search-url="<%= url_for(config.search?.path || 'search.xml') %>" id="search" class="form-control mdl-textfield__input search-input" name="q" results="0" placeholder=""/>
             <label id="search-form-label" class="mdl-textfield__label" for="search"></label>
+            <div id="local-search-result" role="status" aria-live="polite" hidden></div>
         </form>
     </div>
-    <div id="local-search-result"></div>
 <% } %>

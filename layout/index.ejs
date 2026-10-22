@@ -1,5 +1,6 @@
 <!-- Index Module -->
 <div class="material-index mdl-grid">
+    <h1 class="<%= is_home() ? 'visuallyhidden' : 'index-heading' %>"><%= is_home() ? config.title : page.category ? __('title.category') + ': ' + page.category : page.tag ? __('title.tag') + ': ' + page.tag : __('sidebar.archive') + (page.year ? ' · ' + page.year + (page.month ? '-' + String(page.month).padStart(2, '0') : '') : '') %></h1>
     <% if( (theme.scheme === 'Paradox') && (page.current === 1) && (is_home()) ) { %>
         <!-- Paradox Header -->
         <%- partial('_partial/daily_pic') %>
@@ -8,9 +9,11 @@
     <div class="locate-thumbnail-symbol"></div>
 
     <!-- Pin on top -->
-    <% if(typeof hasposttop === 'function') { %>
+    <% const pinnedPaths = new Set(); %>
+    <% if(is_home() && page.current === 1 && typeof hasposttop === 'function') { %>
         <% if(hasposttop(site.posts)) { %>
             <% getposttop(site.posts).each(function(toppost){ %>
+                <% pinnedPaths.add(toppost.path); %>
                 <% if(theme.scheme === 'Paradox'){ %>
                     <!-- Paradox Thumbnail -->
                     <%- partial('_partial/Paradox-post_entry', { post: toppost, index: true, pin: true }) %>
@@ -25,7 +28,7 @@
 
     <!-- Normal Post -->
     <% page.posts.each(function(post) { %>
-        <% if(!((typeof hasposttop === 'function') && post.top)) { %>
+        <% if(!pinnedPaths.has(post.path)) { %>
             <% if(theme.scheme === 'Paradox') { %>
                 <!-- Paradox Thumbnail -->
                 <%- partial('_partial/Paradox-post_entry', { post: post, index: true, pin: false }) %>
@@ -39,17 +42,14 @@
 
     <% if (page.total > 1) { %>
     <!-- Index nav -->
-        <nav class="material-nav mdl-cell mdl-cell--12-col">
+        <nav class="material-nav mdl-cell mdl-cell--12-col" aria-label="<%= __('sidebar.archive') %>">
             <%- paginator({
-                prev_text: __('<button aria-label="Last page" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon"><i class="material-icons" role="presentation">arrow_back</i></button>'),
-                next_text: __('<button aria-label="Next page" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon"><i class="material-icons" role="presentation">arrow_forward</i></button>'),
+                prev_text: '<span class="mdl-button mdl-button--icon"><i class="material-icons" aria-hidden="true">arrow_back</i><span class="visuallyhidden">' + __('collection.previous_page') + '</span></span>',
+                next_text: '<span class="mdl-button mdl-button--icon"><i class="material-icons" aria-hidden="true">arrow_forward</i><span class="visuallyhidden">' + __('collection.next_page') + '</span></span>',
                 space: '',
                 escape: false
             }) %>
         </nav>
     <% } %>
 
-    <% if(theme.scheme === 'Paradox') { %>
-        <%- partial('_partial/Paradox-post_entry-thumbnail') %>
-    <% } %>
 </div>
