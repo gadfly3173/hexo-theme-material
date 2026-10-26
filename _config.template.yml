@@ -174,11 +174,14 @@ sns:
     email: youremail@email.com
     facebook: "https://www.facebook.com/facebook"
     twitter: "https://twitter.com/twitter"
+    x:
     googleplus: "https://www.google.com/"
     weibo:
     instagram:
     tumblr:
     github:
+    codeberg:
+    gitlab:
     linkedin:
     zhihu:
     bilibili:

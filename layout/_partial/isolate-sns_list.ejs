@@ -6,6 +6,13 @@
         </a>
     <% } %>
 
+    <!-- X -->
+    <% if(theme.sns.x) { %>
+        <a href="<%= theme.sns.x %>" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <i class="fa fa-x fa-lg" aria-hidden="true"></i>
+        </a>
+    <% } %>
+
     <!-- Facebook -->
     <% if(theme.sns.facebook) { %>
         <a href="<%= theme.sns.facebook %>" target="_blank">
@@ -45,6 +52,20 @@
     <% if(theme.sns.github) { %>
         <a href="<%= theme.sns.github %>" target="_blank">
             <i class="fa fa-github fa-lg" aria-hidden="true"></i>
+        </a>
+    <% } %>
+
+    <!-- Codeberg -->
+    <% if(theme.sns.codeberg) { %>
+        <a href="<%= theme.sns.codeberg %>" target="_blank" rel="noopener noreferrer" aria-label="Codeberg">
+            <i class="fa fa-codeberg fa-lg" aria-hidden="true"></i>
+        </a>
+    <% } %>
+
+    <!-- GitLab -->
+    <% if(theme.sns.gitlab) { %>
+        <a href="<%= theme.sns.gitlab %>" target="_blank" rel="noopener noreferrer" aria-label="GitLab">
+            <i class="fa fa-gitlab fa-lg" aria-hidden="true"></i>
         </a>
     <% } %>
 

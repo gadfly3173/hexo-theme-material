@@ -12,6 +12,14 @@ scripts are read from their canonical source by the `themeScript` helper.
 When upgrading a library, preserve its copyright/license notices and exercise
 the browser regressions before deployment.
 
+The monochrome Codeberg, GitLab, and X icons in `source/img/footer/` come from
+[Simple Icons](https://github.com/simple-icons/simple-icons), distributed under
+[CC0 1.0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md):
+[Codeberg source](https://github.com/simple-icons/simple-icons/blob/develop/icons/codeberg.svg),
+[GitLab source](https://github.com/simple-icons/simple-icons/blob/develop/icons/gitlab.svg),
+[X source](https://github.com/simple-icons/simple-icons/blob/develop/icons/x.svg).
+The Isolation header reuses the bundled Font Awesome GitLab glyph.
+
 The gallery application's bootstrap is extracted into `source/js/gallery.js`.
 Load the local vendor plugins first, then the application; the original combined
 CDN bundle initializes its application before all plugins are registered when

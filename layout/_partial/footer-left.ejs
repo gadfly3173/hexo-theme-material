@@ -8,6 +8,15 @@
      --></a>
     <% } %>
 
+    <!-- X -->
+    <% if(theme.sns.x) { %>
+        <a href="<%= theme.sns.x %>" target="_blank" rel="noopener noreferrer">
+            <button class="mdl-mini-footer--social-btn social-btn footer-sns-x">
+                <span class="visuallyhidden">X</span>
+            </button><!--
+     --></a>
+    <% } %>
+
     <!-- Facebook -->
     <% if(theme.sns.facebook) { %>
         <a href="<%= theme.sns.facebook %>" target="_blank">
@@ -58,6 +67,24 @@
         <a href="<%= theme.sns.github %>" target="_blank">
             <button class="mdl-mini-footer--social-btn social-btn footer-sns-github">
                 <span class="visuallyhidden">Github</span>
+            </button><!--
+     --></a>
+    <% } %>
+
+    <!-- Codeberg -->
+    <% if(theme.sns.codeberg) { %>
+        <a href="<%= theme.sns.codeberg %>" target="_blank" rel="noopener noreferrer">
+            <button class="mdl-mini-footer--social-btn social-btn footer-sns-codeberg">
+                <span class="visuallyhidden">Codeberg</span>
+            </button><!--
+     --></a>
+    <% } %>
+
+    <!-- GitLab -->
+    <% if(theme.sns.gitlab) { %>
+        <a href="<%= theme.sns.gitlab %>" target="_blank" rel="noopener noreferrer">
+            <button class="mdl-mini-footer--social-btn social-btn footer-sns-gitlab">
+                <span class="visuallyhidden">GitLab</span>
             </button><!--
      --></a>
     <% } %>
