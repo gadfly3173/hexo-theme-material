@@ -17,8 +17,9 @@ async function check({ site } = {}) {
   for (const file of configuration) {
     if (/\.ya?ml$/.test(file) && fs.existsSync(file)) yaml.load(fs.readFileSync(file, 'utf8'));
   }
-  const eslint = new ESLint({ cwd: theme, useEslintrc: false, fix, overrideConfig: require('../.eslintrc.json') });
-  const sources = ['tools', 'scripts', 'source/js', 'test'].flatMap(directory => files(path.join(theme, directory)));
+  const eslint = new ESLint({ cwd: site || theme, overrideConfigFile: true, fix, overrideConfig: require('../eslint.config.cjs') });
+  const sources = [path.join(theme, 'eslint.config.cjs'),
+    ...['tools', 'scripts', 'source/js', 'test'].flatMap(directory => files(path.join(theme, directory)))];
   if (site) sources.push(...files(path.join(site, 'bin')), ...files(path.join(site, 'test')), path.join(site, 'playwright.config.cjs'));
   const javascript = sources.filter(file => /\.(c?js)$/.test(file) && !file.includes(`${path.sep}vendor${path.sep}`));
   const results = await eslint.lintFiles(javascript);
