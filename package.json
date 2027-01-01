@@ -29,6 +29,7 @@
   },
   "homepage": "https://github.com/gadfly3173/hexo-theme-material#readme",
   "dependencies": {
+    "@material/material-color-utilities": "0.3.0",
     "entities": "^8.1.0",
     "hexo-util": "^4.0.0"
   },

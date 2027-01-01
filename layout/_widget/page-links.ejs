@@ -1,4 +1,3 @@
-<%- cssLsload('css/collections.css') %>
 <% const links = Object.entries(site.data.links || {}); %>
 <div class="collection-page links-page">
     <header class="collection-header">
@@ -7,13 +6,13 @@
     </header>
     <% if (!links.length) { %><p class="collection-empty"><%= __('collection.empty_links') %></p><% } %>
     <% if (links.length) { %>
-    <ul class="md-links mdl-list mdl-shadow--2dp" role="list">
+    <ul class="md-links" role="list">
         <% links.forEach(function(entry) { const name = entry[0], friend = entry[1]; %>
-        <li class="md-links-item mdl-list__item">
-            <a href="<%= url_for(friend.link) %>" target="_blank" rel="noopener noreferrer">
+        <li class="md-links-item">
+            <a href="<%= url_for(friend.link || '#') %>" target="_blank" rel="noopener noreferrer">
                 <span class="md-links-avatar" aria-hidden="true">
                     <span><%= Array.from(name.trim())[0] || '?' %></span>
-                    <% if (friend.avatar) { %><img src="<%= url_for(friend.avatar) %>" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()"><% } %>
+                    <% if (friend.avatar) { %><img src="<%= resource_url(friend.avatar) %>" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()"><% } %>
                 </span>
                 <div><h2 class="md-links-title"><%= name %></h2><% if (friend.descr) { %><p><%= friend.descr %></p><% } %></div>
             </a>

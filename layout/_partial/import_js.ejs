@@ -1,6 +1,6 @@
-<%- jsLsload({path: theme.vendors.materialcdn ? theme.vendors.materialcdn + '/js/lazyload.min.js' : 'js/vendor/lazyload.min.js', key:'lazyload_js', fallback:'js/vendor/lazyload.min.js'}) %>
 <%- jsLsload({path:'js/vendor/material-bootstrap.js',key:'legacy_ui'}) %>
 <%- jsLsload({path:'js/site.js',key:'site_js'}) %>
+<script defer src="<%= asset_url('js/menus.js') %>"></script>
 <%- partial('_widget/nprogress') %>
 
 <% if (theme.js_effect.smoothscroll === true) { %>
@@ -8,11 +8,12 @@
 <% } %>
 <%- partial('_partial/footer-option') %>
 
-<% if (theme.search.use === 'swiftype' && is_home() && page.current === 1) { %>
-    <%- partial('_widget/search-swiftype-js') %>
-<% } %>
-<% if (theme.search.use === 'local') { %>
-    <script defer src="<%= asset_url('js/search.js') %>"></script>
+<% if (theme.scheme === 'Paradox' && is_home_first_page()) { %>
+    <% if (theme.search.use === 'swiftype') { %>
+        <%- partial('_widget/search-swiftype-js') %>
+    <% } else if (theme.search.use === 'local') { %>
+        <script defer src="<%= asset_url('js/search.js') %>"></script>
+    <% } %>
 <% } %>
 
 <% if (theme.prettify.enable && is_post()) { %>
@@ -41,18 +42,15 @@
 </script>
 
 <% if (/<(?:pre|code|div)\b[^>]*(?:class=["'][^"']*\b(?:language-mermaid|mermaid)\b|data-language=["']mermaid)/i.test(page.content || '')) { %>
-    <script id="material-diagrams" defer src="<%= asset_url('js/diagrams.js') %>" data-src="<%= asset_url('js/vendor/mermaid.min.js') %>"></script>
+    <script id="material-diagrams" defer src="<%= asset_url('js/diagrams.js') %>" data-src="<%= asset_url('js/vendor/mermaid.min.js') %>" data-label="<%= __('misc.diagram') %>" data-error="<%= __('misc.diagram_error') %>"></script>
 <% } %>
 <% if (page.mathjax) { %><%- partial('_widget/mathjax') %><% } %>
 
-<script type="text/ls-javascript" id="lazy-load">
-    if (window.jQuery && $.fn.lazyload) {
-        $('.lazy').lazyload({ effect: 'show' });
-    }
-    <% if(theme.background.bing.enable) { %>
+<% if (theme.background.bing.enable) { %>
+<script>
     document.body.style.backgroundImage = 'url(https://api.i-meto.com/bing?<%= theme.background.bing.parameter %>)';
-    <% } %>
 </script>
+<% } %>
 
 <% if (site.data.footer) { %>
     <% for (var i in site.data.footer) { %><%- site.data.footer[i] %><% } %>

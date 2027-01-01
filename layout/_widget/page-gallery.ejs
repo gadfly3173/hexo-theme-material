@@ -1,11 +1,7 @@
-<% if(theme.vendors.materialcdn) { %>
-    <link rel="stylesheet" href="<%= theme.vendors.materialcdn + '/css/gallery.min.css' %>">
-<% } else { %>
-    <%- cssLsload('css/gallery.min.css') %>
-<% } %>
 <%- cssLsload('css/gallery-native.css') %>
 
-<body>
+<body class="md3-gallery" data-theme="<%= theme.default_theme_color %>" data-theme-mode="<%= theme.default_theme_color %>" data-default-theme="<%= theme.default_theme_color %>" data-close-label="<%= __('misc.close') %>">
+    <%- themeScript('theme.js') %>
     <a class="skip-link" href="#main"><%= __('collection.skip_to_content') %></a>
     <!-- Wrapper -->
     <div id="wrapper">
@@ -17,8 +13,9 @@
             </h1>
             <nav>
                 <ul>
+                    <li><button type="button" class="md3-icon-button" data-theme-toggle aria-label="<%= __('misc.toggle_theme') %>"><i class="material-icons" aria-hidden="true">contrast</i></button></li>
                     <% if (theme.gallery.panel_show === true) { %><li>
-                        <a href="#footer" class="icon fa-info-circle">
+                        <a href="#footer" aria-controls="footer" aria-expanded="false" class="icon fa-info-circle">
                             ©&nbsp;<%= config.author %>
                         </a>
                     </li><% } %>
@@ -28,19 +25,26 @@
 
         <!-- Main -->
         <main id="main" tabindex="-1">
-            <% if (site.data.gallery) { %>
-                <% for (var i in site.data.gallery) { %>
+            <% const galleryEntries = Object.entries(site.data.gallery || {}); %>
+            <% if (galleryEntries.length === 0) { %>
+                <div class="gallery-empty">
+                    <h2><%= page.title %></h2>
+                    <p><%= __('collection.empty_gallery') %></p>
+                </div>
+            <% } else { %>
+                <% for (const [name, photo] of galleryEntries) { %>
                     <article class="thumb">
-                        <a href="<%= resource_url(site.data.gallery[i].full_link) %>" class="image"><img src="<%= resource_url(site.data.gallery[i].thumb_link) %>" alt="<%= i %>" width="800" height="450" loading="lazy" decoding="async" /></a>
-                        <h2><%= i %></h2>
-                        <p><%= site.data.gallery[i].descr %></p>
+                        <a href="<%= resource_url(photo.full_link) %>" class="image"><img src="<%= resource_url(photo.thumb_link) %>" alt="<%= name %>" width="800" height="450" loading="lazy" decoding="async" /></a>
+                        <h2><%= name %></h2>
+                        <p><%= photo.descr %></p>
                     </article>
                 <% } %>
             <% } %>
         </main>
         <!-- Footer -->
         <% if(theme.gallery.panel_show === true) { %>
-        <footer id="footer" class="panel">
+        <footer id="footer" class="panel" inert>
+          <button type="button" class="closer md3-icon-button" aria-label="<%= __('misc.close_panel') %>"><i class="material-icons" aria-hidden="true">close</i></button>
           <div class="inner split">
 		  <% if(theme.gallery.left_show === true) { %>
             <div>
@@ -48,9 +52,6 @@
                 <h2><%= theme.gallery.left_title %></h2>
                 <p><%= theme.gallery.left_info %></p>
               </section>
-              <!-- <p class="copyright">
-                &copy; Design: <a href="#">Gallery</a>.
-              </p> -->
             </div>
 			<% } %>
 			<% if(theme.gallery.right_show === true) { %>
@@ -59,17 +60,17 @@
                 <h2><%= theme.gallery.right_title %></h2>
                 <form method="post" action="https://formspree.io/<%= theme.sns.email %>">
                   <div class="field half first">
-                    <input type="text" id="Name" name="name" placeholder="Name" aria-label="Name" autocomplete="name" />
+                    <input type="text" id="Name" name="name" placeholder="<%= __('gallery.name') %>" aria-label="<%= __('gallery.name') %>" autocomplete="name" />
                   </div>
                   <div class="field half">
-                    <input type="email" id="Email" name="_replyto" placeholder="Email" aria-label="Email" autocomplete="email" />
+                    <input type="email" id="Email" name="_replyto" placeholder="<%= __('gallery.email') %>" aria-label="<%= __('gallery.email') %>" autocomplete="email" />
                   </div>
                   <div class="field">
-                    <textarea id="note" name="message" rows="4" placeholder="Message" aria-label="Message"></textarea>
+                    <textarea id="note" name="message" rows="4" placeholder="<%= __('gallery.message') %>" aria-label="<%= __('gallery.message') %>"></textarea>
                   </div>
                   <ul class="actions">
-                    <li><input type="submit" value="Send" class="special" /></li>
-                    <li><input type="reset" value="Reset" /></li>
+                    <li><input type="submit" value="<%= __('gallery.send') %>" class="special" /></li>
+                    <li><input type="reset" value="<%= __('gallery.reset') %>" /></li>
                   </ul>
                 </form>
               </section>
@@ -84,10 +85,4 @@
     <!-- Scripts -->
     <%- jsLsload({path:'js/vendor/gallery.js',key:'gallery_plugins'}) %>
     <%- jsLsload({path:'js/gallery.js',key:'gallery_app'}) %>
-
-    <script>
-        document.querySelectorAll('script[type="text/ls-javascript"]').forEach(function(script) {
-            lsloader.runInlineScript(script.id, script.id);
-        });
-    </script>
 </body>

@@ -1,14 +1,17 @@
 <% const articleUrl = absolute_url(page.path).replace(/index\.html$/, ''); %>
-<button id="article-functions-qrcode-button" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" aria-label="<%= __('post.qrcode') %>">
+<button type="button" id="article-functions-qrcode-button" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" aria-label="<%= __('post.qrcode') %>">
     <i class="material-icons" aria-hidden="true">devices_other</i>
 </button>
-<ul class="mdl-menu mdl-menu--bottom-right mdl-js-menu mdl-js-ripple-effect" for="article-functions-qrcode-button">
-    <li class="mdl-menu__item"><%= __('post.qrcode') %></li>
+<div id="article-qr-popover" class="md3-popover md3-qr-popover" data-menu-for="article-functions-qrcode-button" role="dialog" aria-labelledby="article-qr-title" tabindex="-1" hidden>
+    <div class="md3-popover-heading">
+        <h2 id="article-qr-title"><%= __('post.qrcode') %></h2>
+        <button type="button" class="md3-icon-button" data-menu-close aria-label="<%= __('misc.close') %>"><i class="material-icons" aria-hidden="true">close</i></button>
+    </div>
     <% if(theme.qrcode.use === "plugin") { %>
-        <li role="presentation"><img alt="当前文章的二维码" width="246" height="246" src="<%= qrcode(articleUrl, {
+        <img alt="<%= __('misc.qrcode') %>" width="246" height="246" src="<%= qrcode(articleUrl, {
             margin: 2
-        }) %>"></li>
+        }) %>">
     <% } else if(theme.qrcode.use === "online") { %>
-        <li role="presentation"><img alt="当前文章的二维码" width="246" height="246" src="<% if(config.language === "zh-CN") { %>https://pan.baidu.com/share/qrcode?w=246&h=246&url=<%= encodeURIComponent(articleUrl) %><% } else { %>https://chart.googleapis.com/chart?cht=qr&chs=246x246&chl=<%= encodeURIComponent(articleUrl) %>&chld=M|2<% } %>"></li>
+        <img alt="<%= __('misc.qrcode') %>" width="246" height="246" src="<% if(config.language === "zh-CN") { %>https://pan.baidu.com/share/qrcode?w=246&h=246&url=<%= encodeURIComponent(articleUrl) %><% } else { %>https://chart.googleapis.com/chart?cht=qr&chs=246x246&chl=<%= encodeURIComponent(articleUrl) %>&chld=M|2<% } %>">
     <% } %>
-</ul>
+</div>

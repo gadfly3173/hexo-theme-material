@@ -2,7 +2,7 @@
     <!-- Leancloud -->
     <script src="<%= theme.leancloud.av_core_mini %>"></script>
     <script>
-        AV.initialize('<%= theme.leancloud.app_id %>', '<%= theme.leancloud.app_key %>');
+        AV.initialize(<%- json_script(theme.leancloud.app_id) %>, <%- json_script(theme.leancloud.app_key) %>);
     </script>
     <%- partial('_widget/leancloud-views') %>
 <% } %>

@@ -1,85 +1,23 @@
 <div class="header-item header-sns_list">
-    <!-- Twitter -->
-    <% if(theme.sns.twitter) { %>
-        <a href="<%= theme.sns.twitter %>" target="_blank">
-            <i class="fa fa-twitter fa-lg" aria-hidden="true"></i>
-        </a>
-    <% } %>
-
-    <!-- X -->
-    <% if(theme.sns.x) { %>
-        <a href="<%= theme.sns.x %>" target="_blank" rel="noopener noreferrer" aria-label="X">
-            <i class="fa fa-x fa-lg" aria-hidden="true"></i>
-        </a>
-    <% } %>
-
-    <!-- Facebook -->
-    <% if(theme.sns.facebook) { %>
-        <a href="<%= theme.sns.facebook %>" target="_blank">
-            <i class="fa fa-facebook fa-lg" aria-hidden="true"></i>
-        </a>
-    <% } %>
-
-    <!-- Google + -->
-    <% if(theme.sns.googleplus) { %>
-        <a href="<%= theme.sns.googleplus %>" target="_blank">
-            <i class="fa fa-google-plus fa-lg" aria-hidden="true"></i>
-        </a>
-    <% } %>
-
-    <!-- Weibo -->
-    <% if(theme.sns.weibo) { %>
-        <a href="<%= theme.sns.weibo %>" target="_blank">
-            <i class="fa fa-weibo fa-lg" aria-hidden="true"></i>
-        </a>
-    <% } %>
-
-    <!-- Instagram -->
-    <% if(theme.sns.instagram) { %>
-        <a href="<%= theme.sns.instagram %>" target="_blank">
-            <i class="fa fa-instagram fa-lg" aria-hidden="true"></i>
-        </a>
-    <% } %>
-
-    <!-- Tumblr -->
-    <% if(theme.sns.tumblr) { %>
-        <a href="<%= theme.sns.tumblr %>" target="_blank">
-            <i class="fa fa-tumblr fa-lg" aria-hidden="true"></i>
-        </a>
-    <% } %>
-
-    <!-- Github -->
-    <% if(theme.sns.github) { %>
-        <a href="<%= theme.sns.github %>" target="_blank">
-            <i class="fa fa-github fa-lg" aria-hidden="true"></i>
-        </a>
-    <% } %>
-
-    <!-- Codeberg -->
-    <% if(theme.sns.codeberg) { %>
-        <a href="<%= theme.sns.codeberg %>" target="_blank" rel="noopener noreferrer" aria-label="Codeberg">
-            <i class="fa fa-codeberg fa-lg" aria-hidden="true"></i>
-        </a>
-    <% } %>
-
-    <!-- GitLab -->
-    <% if(theme.sns.gitlab) { %>
-        <a href="<%= theme.sns.gitlab %>" target="_blank" rel="noopener noreferrer" aria-label="GitLab">
-            <i class="fa fa-gitlab fa-lg" aria-hidden="true"></i>
-        </a>
-    <% } %>
-
-    <!-- LinkedIn -->
-    <% if(theme.sns.linkedin) { %>
-        <a href="<%= theme.sns.linkedin %>" target="_blank">
-            <i class="fa fa-linkedin fa-lg" aria-hidden="true"></i>
-        </a>
-    <% } %>
-
-    <!-- Telegram -->
-    <% if(theme.sns.telegram) { %>
-        <a href="<%= theme.sns.telegram %>" target="_blank">
-            <i class="fa fa-telegram fa-lg" aria-hidden="true"></i>
-        </a>
-    <% } %>
+    <%
+    const socials = [
+        ['twitter', 'twitter', 'Twitter'],
+        ['x', 'x', 'X'],
+        ['facebook', 'facebook', 'Facebook'],
+        ['googleplus', 'google-plus', 'Google Plus'],
+        ['weibo', 'weibo', 'Weibo'],
+        ['instagram', 'instagram', 'Instagram'],
+        ['tumblr', 'tumblr', 'Tumblr'],
+        ['github', 'github', 'GitHub'],
+        ['codeberg', 'codeberg', 'Codeberg'],
+        ['gitlab', 'gitlab', 'GitLab'],
+        ['linkedin', 'linkedin', 'LinkedIn'],
+        ['telegram', 'telegram', 'Telegram']
+    ];
+    %>
+    <% socials.forEach(function(social) { const url = theme.sns[social[0]]; if (!url) return; %>
+    <a href="<%= url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= social[2] %>">
+        <i class="fa fa-<%= social[1] %> fa-lg" aria-hidden="true"></i>
+    </a>
+    <% }); %>
 </div>

@@ -14,6 +14,8 @@ function context(posts = []) {
     page: { title: 'Timeline' }, config, theme: { reading: { entry_excerpt: 40 } },
     site: { posts, tags: [], data: {} },
     __: key => key, url_for: resource => url_for.call({ config }, resource),
+    resource_url: resource => require(helpers + 'resource_url').call({ config }, resource),
+    is_home_first_page: () => false,
     cssLsload: () => '',
     partial: () => '',
     date: (value, format) => format === 'YYYY' ? String(new Date(value).getUTCFullYear()) : new Date(value).toISOString().slice(0, 10),
@@ -101,6 +103,9 @@ test('friend links root local avatars and retain long names in a single accessib
   assert.equal(card.querySelector('img').getAttribute('src'), '/blog/img/avatar.png');
   assert.equal(card.querySelector('img').getAttribute('loading'), 'lazy');
   assert.match(card.getAttribute('rel'), /noopener/);
+  locals.site.data.links = { 'No link': { descr: 'Pending' } };
+  const fallback = render('_widget/page-links.ejs', locals).querySelector('.md-links-item a');
+  assert.equal(fallback.getAttribute('href'), '#');
 });
 
 test('pinned posts only lead the first home page and remain in archive and later pages', () => {
@@ -110,8 +115,8 @@ test('pinned posts only lead the first home page and remain in archive and later
     const locals = context();
     const seen = [];
     Object.assign(locals, {
-      theme: { scheme: 'Paradox' }, page: { current, total: 1, posts: { each: callback => [normal].forEach(callback) } },
-      is_home: () => home, hasposttop: () => true, getposttop: () => ({ each: callback => [pinned].forEach(callback) }),
+      theme: { scheme: 'Paradox' }, page: { current, total: 1, posts: { each: callback => (home && current === 1 ? [normal, pinned] : [normal]).forEach(callback) } },
+      is_home: () => home, is_home_first_page: () => home && current === 1, hasposttop: () => true, getposttop: () => ({ each: callback => [pinned].forEach(callback) }),
       partial: (name, args) => { if (args?.post) seen.push(args.post.path); return ''; }
     });
     render('index.ejs', locals);
@@ -128,9 +133,11 @@ test('pinned posts only lead the first home page and remain in archive and later
 
 test('page and post navigation never nests a button inside a link', () => {
   const locals = context();
-  Object.assign(locals, { theme: { scheme: 'Isolation' }, page: { current: 2, total: 3, posts: { each() {} } },
-    is_home: () => false, partial: () => '', paginator: options => `<a href="/previous/">${options.prev_text}</a><a href="/next/">${options.next_text}</a>` });
-  const index = render('index.ejs', locals);
+  locals.config.pagination_dir = 'page';
+  locals.page = { current: 2, total: 3, base: 'archives/' };
+  const index = render('_partial/pagination.ejs', locals);
+  assert.equal(index.querySelector('a[rel="prev"]').getAttribute('href'), '/blog/archives/');
+  assert.equal(index.querySelector('a[rel="next"]').getAttribute('href'), '/blog/archives/page/3/');
   assert.equal(index.querySelectorAll('a button').length, 0);
   const document = render('_partial/post-nav.ejs', { ...context(), page: { prev: { path: 'new/' }, next: { path: 'old/' } } });
   assert.equal(document.querySelectorAll('a button').length, 0);
@@ -144,6 +151,10 @@ test('post headers escape titles and expose a real image without waiting for scr
   const document = render('_partial/post-header.ejs', locals);
   assert.equal(document.querySelector('h1').textContent.trim(), '<img src=x> Heading');
   assert.equal(document.querySelectorAll('h1 img').length, 0);
+  locals.theme.thumbnail.purecolor = '#abcdef';
+  const solid = render('_partial/post-header.ejs', locals);
+  assert.equal(solid.querySelector('.mdl-card__media').style.getPropertyValue('--md3-thumbnail-color'), '#abcdef');
+  assert.equal(solid.querySelector('.post-thumbnail-image'), null);
   assert.match(document.querySelector('.post-thumbnail-image').getAttribute('src'), /^\/blog\/img\/random\/material-[1-3]\.png$/);
 });
 
@@ -153,6 +164,17 @@ test('thumbnails honor custom URLs, roots, and an invalid random image count', (
   locals.theme = { thumbnail: { random_amount: 0 }, img: { random_thumbnail: '/img/random/material-' } };
   assert.equal(choose.call(locals, { thumbnail: '/img/custom.png' }), '/blog/img/custom.png');
   assert.equal(choose.call(locals, {}), '/blog/img/random/material-1.png');
+});
+
+test('license permalinks stay clickable in both schemes', () => {
+  for (const scheme of ['Paradox', 'Isolation']) {
+    const locals = context();
+    locals.theme = { scheme, license: 'Theme license' };
+    locals.page = { title: 'Article', content: '<p>Content</p>', permalink: 'https://example.org/blog/post/' };
+    const link = render('_partial/post-content.ejs', locals).querySelector('blockquote a');
+    assert.equal(link.getAttribute('href'), 'https://example.org/blog/post/');
+    assert.equal(link.textContent.trim(), 'https://example.org/blog/post/');
+  }
 });
 
 test('hide_license suppresses both a theme license and a per-post override in both schemes', () => {

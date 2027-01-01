@@ -1,40 +1,14 @@
-<div id="post-content" class="mdl-color-text--grey-700 mdl-card__supporting-text fade out">
-    <% if(theme.scheme === 'Paradox') { %>
-        <%- page.content %>
-        <% if (page.hide_license !== true && (theme.license || page.license)) { %>
-                <blockquote class="post-license">
-                    <p><strong>
-                        <% if (page.license) { %>
-                            <%- page.license %>
-                        <% } else { %> 
-                            <%- theme.license %>
-                        <% } %></strong>
-                        <br>
-                        <strong><%- __('post.permalink') %></strong><a href="<%= page.permalink %>"><%= page.permalink %></a>
-                    </p>
-                </blockquote>
-        <% } %>
+<div id="post-content" class="mdl-card__supporting-text">
+    <% if (theme.scheme === 'Isolation') { %>
+        <h1 class="post-title"><%= page.title %></h1>
     <% } %>
-
-    <% if(theme.scheme === 'Isolation') { %>
-        <div class="post-content_wrapper">
-            <h1 class="post-title">
-                <%= page.title %>
-            </h1>
-            <%- page.content %>
-            <% if (page.hide_license !== true && (page.license || theme.license)) { %>
-                <blockquote>
-                    <p>
-                        <% if (page.license) { %>
-                            <%- page.license %>
-                        <% } else { %> 
-                            <%- theme.license %>
-                        <% } %>
-                        <br>
-                        <%- __('post.permalink') %> <%= page.permalink %>
-                    </p>
-                </blockquote>
-            <% } %>
-        </div>
+    <%- page.content %>
+    <% const license = page.license || theme.license; %>
+    <% if (page.hide_license !== true && license) { %>
+        <blockquote class="post-license">
+            <p><strong><%- license %></strong><br>
+                <strong><%- __('post.permalink') %></strong><a href="<%= page.permalink %>"><%= page.permalink %></a>
+            </p>
+        </blockquote>
     <% } %>
 </div>

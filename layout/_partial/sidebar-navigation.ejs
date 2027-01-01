@@ -1,112 +1,45 @@
-<ul class="nav sidebar-nav">
-    <!-- User dropdown  -->
-    <li class="dropdown">
-        <ul id="settings-dropdown" class="dropdown-menu">
-            <% for (var i in theme.sidebar.dropdown) { %>
-                <li>
-                    <a href="<%= theme.sidebar.dropdown[i].link %>" target="_blank" title="<%= i %>">
-                        <% if(theme.sidebar.dropdown[i].icon) { %>
-                            <i class="material-icons sidebar-material-icons sidebar-indent-left1pc-element"><%= theme.sidebar.dropdown[i].icon %></i>
-                        <% } %>
-                        <%= i %>
-                    </a>
-                </li>
-            <% } %>
-        </ul>
-    </li>
-
-    <!-- Homepage -->
-    <% if(theme.sidebar.homepage.use === true) { %>
-        <li id="sidebar-first-li">
-            <a href="<%= config.root %>">
-                <% if(theme.sidebar.homepage.icon) { %>
-                    <i class="material-icons sidebar-material-icons"><%= theme.sidebar.homepage.icon %></i>
-                <% } %>
-                <%= __('sidebar.homepage') %>
-            </a>
-        </li>
-        <% if(theme.sidebar.homepage.divider === true) { %>
-            <li class="divider"></li>
-        <% } %>
+<%
+const { homepage, archives, categories, pages, article_num } = theme.sidebar;
+const listOptions = { class: 'sidebar_archives', style: 'none', separator: '' };
+const groups = [
+    [archives, 'sidebar.archive', () => list_archives({ ...listOptions, format: __('sidebar.archive_format') })],
+    [categories, 'title.category', () => list_categories(listOptions)]
+];
+%>
+<div class="sidebar-nav">
+    <% if (homepage.use) { %>
+    <a href="<%= config.root %>">
+        <% if (homepage.icon) { %><i class="material-icons" aria-hidden="true"><%= homepage.icon %></i><% } %>
+        <%= __('sidebar.homepage') %>
+    </a>
+    <% if (homepage.divider) { %><div class="sidebar-divider"></div><% } %>
     <% } %>
 
-    <!-- Archives  -->
-    <% if(theme.sidebar.archives.use === true) { %>
-        <li class="dropdown">
-            <a href="#" class="ripple-effect dropdown-toggle" data-toggle="dropdown">
-                <% if(theme.sidebar.archives.icon) { %>
-                    <i class="material-icons sidebar-material-icons"><%= theme.sidebar.archives.icon %></i>
-                <% } %>
-                    <%= __('sidebar.archive') %>
-                <b class="caret"></b>
-            </a>
-            <ul class="dropdown-menu">
-            <li>
-                <%- list_archives({
-                    show_count: true,
-                    amount: 5,
-                    class: 'sidebar_archives',
-                    style: 'none',
-                    separator: '</li><li>'
-                }) %>
-            </ul>
-        </li>
-        <% if(theme.sidebar.archives.divider === true) { %>
-            <li class="divider"></li>
-        <% } %>
+    <% for (const [section, label, renderLinks] of groups) { %>
+        <% if (!section.use) continue; %>
+        <details name="sidebar">
+            <summary>
+                <% if (section.icon) { %><i class="material-icons" aria-hidden="true"><%= section.icon %></i><% } %>
+                <%= __(label) %>
+            </summary>
+            <%- renderLinks() %>
+        </details>
+        <% if (section.divider) { %><div class="sidebar-divider"></div><% } %>
     <% } %>
 
-    <!-- Categories  -->
-    <% if(theme.sidebar.categories.use === true) { %>
-        <li class="dropdown">
-            <a href="#" class="ripple-effect dropdown-toggle" data-toggle="dropdown">
-                <% if(theme.sidebar.categories.icon) { %>
-                    <i class="material-icons sidebar-material-icons"><%= theme.sidebar.categories.icon %></i>
-                <% } %>
-                <%= __('title.category') %>
-                <b class="caret"></b>
-            </a>
-            <ul class="dropdown-menu">
-                <li>
-                <%- list_categories({
-                    show_count: true,
-                    amount: 5,
-                    class: 'sidebar_archives',
-                    style: 'none',
-                    separator: '</li><li>'
-                }) %>
-            </ul>
-        </li>
-        <% if(theme.sidebar.categories.divider === true) { %>
-            <li class="divider"></li>
-        <% } %>
+    <% for (const [name, item] of Object.entries(pages || {})) { %>
+    <a href="<%= url_for(item.link || '#') %>">
+        <% if (item.icon) { %><i class="material-icons" aria-hidden="true"><%= item.icon %></i><% } %>
+        <%= name %>
+    </a>
+    <% if (item.divider) { %><div class="sidebar-divider"></div><% } %>
     <% } %>
 
-    <!-- Pages  -->
-    <% for (var i in theme.sidebar.pages){ %>
-        <li>
-            <a href="<%= url_for(theme.sidebar.pages[i].link) %>" title="<%= i %>">
-                <% if(theme.sidebar.pages[i].icon){ %>
-                    <i class="material-icons sidebar-material-icons"><%= theme.sidebar.pages[i].icon %></i>
-                <% } %>
-                <%= i %>
-            </a>
-        </li>
-        <% if(theme.sidebar.pages[i].divider === true) { %>
-            <li class="divider"></li>
-        <% } %>
+    <% if (article_num.use) { %>
+    <a href="<%= url_for(config.archive_dir + '/') %>">
+        <%= __('sidebar.article_num') %>
+        <span class="sidebar-badge"><%= site.posts.length %></span>
+    </a>
+    <% if (article_num.divider) { %><div class="sidebar-divider"></div><% } %>
     <% } %>
-
-    <!-- Article Number  -->
-    <% if(theme.sidebar.article_num.use === true) { %>
-        <li>
-            <a href="<%= url_for('archives/') %>">
-                <%= __('sidebar.article_num') %>
-                <span class="sidebar-badge"><%= site.posts.length %></span>
-            </a>
-        </li>
-        <% if(theme.sidebar.article_num.divider === true) { %>
-            <li class="divider"></li>
-        <% } %>
-    <% } %>
-</ul>
+</div>

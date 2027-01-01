@@ -1,12 +1,12 @@
 <!--Footer-->
+<% if (theme.scheme === 'Paradox') { %>
 <footer class="mdl-mini-footer" id="bottom">
-    <% if(theme.scheme === 'Paradox') { %>
         <!-- Paradox Footer Left Section -->
         <%- partial('_partial/footer-left') %>
 
         <!--Copyright-->
         <div id="copyright">
-            Copyright&nbsp;©&nbsp;<span year></span>&nbsp;<%= config.title %>
+            Copyright&nbsp;©&nbsp;<span year><%= new Date().getFullYear() %></span>&nbsp;<%= config.title %>
             <% if(theme.footer_text) { %>
                 <br>
                 <% if(Array.isArray(theme.footer_text)) { %>
@@ -29,9 +29,9 @@
 
         <div class="mdl-mini-footer--right-section">
             <div>
-                <div class="footer-develop-div">Powered by <a href="https://hexo.io" target="_blank" class="footer-develop-a">Hexo</a></div>
-                <div class="footer-develop-div">Theme - <a href="https://github.com/bollnh/hexo-theme-material" target="_blank" class="footer-develop-a">Material</a></div>
+                <div class="footer-develop-div">Powered by <a href="https://hexo.io" target="_blank" rel="noopener noreferrer" class="footer-develop-a">Hexo</a></div>
+                <div class="footer-develop-div">Theme - <a href="https://github.com/bollnh/hexo-theme-material" target="_blank" rel="noopener noreferrer" class="footer-develop-a">Material</a></div>
             </div>
         </div>
-    <% } %>
 </footer>
+<% } %>

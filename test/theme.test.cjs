@@ -54,12 +54,16 @@ test('theme CDN configuration retains the current local appearance and dark styl
     config, theme, page: { path: 'post/', title: 'Article' }, path: 'post/', site: { data: {} },
     is_home: () => false, is_post: () => false, is_archive: () => false,
     is_category: () => false, is_tag: () => false,
-    themeScript: () => '', partial: () => '', jsLsload: () => '',
+    themeScript: () => '', partial: name => name === '_partial/legacy-styles'
+      ? ejs.render(fs.readFileSync(path.join(themeDir, 'layout/_partial/legacy-styles.ejs'), 'utf8'), {
+        theme, page: {}, asset_url: resource => require('../scripts/lib/asset_url').call({ config }, resource)
+      }) : '', jsLsload: () => '',
     url_for: resource => '/' + resource, absolute_url: resource => new URL(resource, config.url).href,
     cssLsload: (...args) => css.call({ config }, ...args)
   });
-  assert.match(html, /href="\/css\/style.css\?__material_hash__"/);
-  assert.match(html, /href="\/css\/style-dark.css\?__material_hash__"/);
+  assert.match(html, /@import url\("\/css\/style.css\?__material_hash__"\) layer\(material-legacy\)/);
+  assert.match(html, /@import url\("\/css\/style-dark.css\?__material_hash__"\) layer\(material-legacy\)/);
+  assert.match(html, /href="\/css\/material3.css\?__material_hash__"/);
   assert.doesNotMatch(html, /cdn.example.org\/material\/css\/style/);
 });
 

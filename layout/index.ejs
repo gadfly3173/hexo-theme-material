@@ -1,55 +1,37 @@
 <!-- Index Module -->
-<div class="material-index mdl-grid">
-    <h1 class="<%= is_home() ? 'visuallyhidden' : 'index-heading' %>"><%= is_home() ? config.title : page.category ? __('title.category') + ': ' + page.category : page.tag ? __('title.tag') + ': ' + page.tag : __('sidebar.archive') + (page.year ? ' · ' + page.year + (page.month ? '-' + String(page.month).padStart(2, '0') : '') : '') %></h1>
-    <% if( (theme.scheme === 'Paradox') && (page.current === 1) && (is_home()) ) { %>
-        <!-- Paradox Header -->
-        <%- partial('_partial/daily_pic') %>
-        <%- partial('_partial/blog_info') %>
-    <% } %>
-    <div class="locate-thumbnail-symbol"></div>
-
-    <!-- Pin on top -->
-    <% const pinnedPaths = new Set(); %>
-    <% if(is_home() && page.current === 1 && typeof hasposttop === 'function') { %>
-        <% if(hasposttop(site.posts)) { %>
-            <% getposttop(site.posts).each(function(toppost){ %>
-                <% pinnedPaths.add(toppost.path); %>
-                <% if(theme.scheme === 'Paradox'){ %>
-                    <!-- Paradox Thumbnail -->
-                    <%- partial('_partial/Paradox-post_entry', { post: toppost, index: true, pin: true }) %>
-                <% } %>
-                <% if(theme.scheme === 'Isolation'){ %>
-                    <!-- Isolation Thumbnail -->
-                    <%- partial('_partial/Isolation-post_entry', { post: toppost, index: true, pin: true }) %>
+<div class="material-index">
+    <header class="md3-page-heading">
+        <h1 class="index-heading"><%= is_home() ? config.title : page.category ? __('title.category') + ': ' + page.category : page.tag ? __('title.tag') + ': ' + page.tag : __('sidebar.archive') + (page.year ? ' · ' + page.year + (page.month ? '-' + String(page.month).padStart(2, '0') : '') : '') %></h1>
+        <% if (is_home() && config.description) { %><p><%= config.description %></p><% } %>
+    </header>
+    <%
+    const firstPage = is_home_first_page();
+    const showSupport = theme.scheme === 'Paradox' && firstPage;
+    const entry = '_partial/' + theme.scheme + '-post_entry';
+    const pinnedPaths = new Set();
+    %>
+    <div class="md3-index-shell<%= showSupport ? '' : ' md3-index-shell--feed-only' %>">
+        <% if (showSupport) { %>
+            <aside class="md3-supporting-pane" aria-label="<%= config.author %>">
+                <%- partial('_partial/blog_info') %>
+                <%- partial('_partial/daily_pic') %>
+            </aside>
+        <% } %>
+        <section class="md3-feed" aria-label="<%= __('collection.latest_posts') %>">
+            <% if (firstPage && typeof hasposttop === 'function' && hasposttop(site.posts)) { %>
+                <% getposttop(site.posts).each(function(post) { %>
+                    <% pinnedPaths.add(post.path); %>
+                    <%- partial(entry, { post, pin: true }) %>
+                <% }); %>
+            <% } %>
+            <% page.posts.each(function(post) { %>
+                <% if (!pinnedPaths.has(post.path)) { %>
+                    <%- partial(entry, { post, pin: false }) %>
                 <% } %>
             <% }); %>
-        <% } %>
-    <% } %>
-
-    <!-- Normal Post -->
-    <% page.posts.each(function(post) { %>
-        <% if(!pinnedPaths.has(post.path)) { %>
-            <% if(theme.scheme === 'Paradox') { %>
-                <!-- Paradox Thumbnail -->
-                <%- partial('_partial/Paradox-post_entry', { post: post, index: true, pin: false }) %>
+            <% if (page.total > 1) { %>
+                <%- partial('_partial/pagination') %>
             <% } %>
-            <% if(theme.scheme === 'Isolation') { %>
-                <!-- Isolation Thumbnail -->
-                <%- partial('_partial/Isolation-post_entry', { post: post, index: true, pin: false }) %>
-            <% } %>
-        <% } %>
-    <% }); %>
-
-    <% if (page.total > 1) { %>
-    <!-- Index nav -->
-        <nav class="material-nav mdl-cell mdl-cell--12-col" aria-label="<%= __('sidebar.archive') %>">
-            <%- paginator({
-                prev_text: '<span class="mdl-button mdl-button--icon"><i class="material-icons" aria-hidden="true">arrow_back</i><span class="visuallyhidden">' + __('collection.previous_page') + '</span></span>',
-                next_text: '<span class="mdl-button mdl-button--icon"><i class="material-icons" aria-hidden="true">arrow_forward</i><span class="visuallyhidden">' + __('collection.next_page') + '</span></span>',
-                space: '',
-                escape: false
-            }) %>
-        </nav>
-    <% } %>
-
+        </section>
+    </div>
 </div>

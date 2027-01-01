@@ -17,9 +17,11 @@
 
 English | [简体中文](./README.zh.md)
 
+See [Material Design 3](./MATERIAL3.md) for the current design system and color configuration.
+
 ## Development checks
 
-With Node.js 24 (24.15.0 or newer), run `npm ci` and `npm run check` from this theme directory. Checks cover EJS templates, YAML, first-party JavaScript and 45 regressions with coverage thresholds. ESLint 10 uses `eslint.config.cjs`. `npm run lint` is read-only; `npm run lint:fix` applies fixes.
+With Node.js 24 (24.15.0 or newer), run `npm ci` and `npm run check` from this theme directory. Checks cover EJS templates, YAML, first-party JavaScript and regressions with coverage thresholds. ESLint 10 uses `eslint.config.cjs`. `npm run lint` is read-only; `npm run lint:fix` applies fixes.
 
 The workflow in `.github/workflows/check.yml` runs in the standalone theme repository. Copy the entire theme directory, including hidden files. Checks use the configuration template and test data without requiring a parent Hexo site. Site builds and browser regressions remain part of the site's own local validation.
 

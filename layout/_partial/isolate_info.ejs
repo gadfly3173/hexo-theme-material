@@ -1,14 +1,10 @@
 <header class="header">
     <div class="header-wrapper">
+        <button type="button" class="md3-icon-button" data-theme-toggle aria-label="<%= __('misc.toggle_theme') %>"><i class="material-icons" aria-hidden="true">contrast</i></button>
         <!-- Header Copyright -->
         <div class="header-copyright">
             <div class="header-site">
-                ©&nbsp;
-                <script type="text/javascript">
-                    var fd = new Date();
-                    document.write(fd.getFullYear());
-                </script>
-                &nbsp;<%= config.title %>
+                ©&nbsp;<span year><%= new Date().getFullYear() %></span>&nbsp;<%= config.title %>
             </div>
             <!--
             I'm glad you use this theme, the development is no so easy, I hope you can keep the copyright.
@@ -18,9 +14,9 @@
             它不会影响美观并可以给开发者很大的支持。 :)
             -->
             <div>
-                Powered by <a href="https://hexo.io" target="_blank" class="footer-develop-a">Hexo</a>
+                Powered by <a href="https://hexo.io" target="_blank" rel="noopener noreferrer" class="footer-develop-a">Hexo</a>
                 <br>
-                Theme - <a href="https://github.com/bollnh/hexo-theme-material" target="_blank" class="footer-develop-a">Material</a>
+                Theme - <a href="https://github.com/bollnh/hexo-theme-material" target="_blank" rel="noopener noreferrer" class="footer-develop-a">Material</a>
             </div>
         </div>
 
@@ -31,7 +27,7 @@
             </a>
         </span>
 
-        <p class="header-slogan header-item">
+        <div class="header-slogan header-item">
         <% if(theme.uiux.slogan) { %>
             <% if(Array.isArray(theme.uiux.slogan)) { %>
                 <%- theme.uiux.slogan.join('<br>') %>
@@ -39,12 +35,12 @@
                 <%- theme.uiux.slogan %>
             <% } %>
         <% } %>
-        </p>
+        </div>
 
         <!-- Header Nav -->
         <nav class="header-nav header-item">
             <span class="header-nav-item">
-                <a href="<%= config.root %>" title="Home">
+                <a href="<%= config.root %>" title="<%= __('misc.home') %>">
                     <span><%= __('misc.home') %></span>
                 </a>
             </span>

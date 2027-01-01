@@ -1,7 +1,10 @@
-<% for (var i in theme.img.footer_image) { %>
-    <span id="footer-image">
-        <a href="<%= url_for(theme.img.footer_image[i].link) %>" target="_blank" title="<%= i %>">
-            <img src="<%= url_for(theme.img.footer_image[i].src) %>" alt="<%= i %>"><!--
+<% const footerImages = theme.img.footer_image || {}; %>
+<% if (Object.keys(footerImages).length) { %>
+<span id="footer-image">
+    <% for (var i in footerImages) { %>
+        <a href="<%= url_for(footerImages[i].link || '#') %>" target="_blank" rel="noopener noreferrer" title="<%= i %>">
+            <img src="<%= resource_url(footerImages[i].src) %>" alt="<%= i %>"><!--
      --></a>
-    </span>
+    <% } %>
+</span>
 <% } %>

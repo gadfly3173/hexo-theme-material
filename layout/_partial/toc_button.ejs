@@ -1,35 +1,10 @@
-<% if(theme.scheme === 'Paradox') { %>
-    <!-- Back Button -->
-    <!--
-    <div class="material-back" id="backhome-div" tabindex="0">
-        <a class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon"
-           href="#" onclick="window.history.back();return false;"
-           target="_self"
-           role="button"
-           data-upgraded=",MaterialButton,MaterialRipple">
-            <i class="material-icons" role="presentation">arrow_back</i>
-            <span class="mdl-button__ripple-container">
-                <span class="mdl-ripple"></span>
-            </span>
-        </a>
-    </div>
-    -->
-
-
-    <!-- Left aligned menu below button -->
-    <% var toc_obj = toc(page.content, {
-        class: 'post-toc',
-        list_number: theme.toc.linenumber || false,
-        style: 'max-height:80vh; overflow-y:scroll;'
-    }) %>
-    <% if(toc_obj.length > 0) { %>
-    <button id="post-toc-trigger-btn" aria-label="文章目录"
-        class="mdl-button mdl-js-button mdl-button--icon">
-        <i class="material-icons">format_list_numbered</i>
+<% const outline = toc(page.content, { class: 'post-toc', list_number: theme.toc.linenumber }); %>
+<% if (outline) { %>
+    <button type="button" id="post-toc-trigger-btn" aria-label="<%= __('post.outline') %>" class="mdl-button mdl-js-button mdl-button--icon">
+        <i class="material-icons" aria-hidden="true">format_list_numbered</i>
     </button>
-
-    <ul class="post-toc-wrap mdl-menu mdl-menu--bottom-left mdl-js-menu mdl-js-ripple-effect" for="post-toc-trigger-btn" style="max-height:80vh; overflow-y:scroll;">
-        <%- toc_obj %>
-    </ul>
-    <% } %>
+    <nav id="article-outline" class="md3-popover post-toc-wrap" data-menu-for="post-toc-trigger-btn" data-menu-placement="top" aria-labelledby="outline-title" hidden>
+        <h2 id="outline-title" class="post-toc-title"><%= __('post.outline') %></h2>
+        <%- outline %>
+    </nav>
 <% } %>

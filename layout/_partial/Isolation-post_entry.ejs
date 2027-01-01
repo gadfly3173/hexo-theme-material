@@ -1,42 +1,16 @@
-<div class="post_entry-module mdl-card <% if(theme.card_elevation) { %><%= 'mdl-shadow--' + theme.card_elevation + 'dp' %><% } %> mdl-cell mdl-cell--12-col fade out">
-    <!-- Post_entry Header -->
-    <% if(!post.thumbnail) { %>
-        <!-- Post Header Info -->
-        <div class="post_entry-header_info without-thumbnail">
-            <!-- Author Avatar & Name -->
-            <img src="<%= url_for(theme.img.avatar) %>" class="avatar-img" width="44px" height="44px" alt="<%= config.author %>'s avatar">
-            <span class="name-span"><%= config.author %></span>
-        </div>
-
-        <!-- Null Thumbnail -->
-        <div class="post_thumbnail-null">
-    <% } else { %>
-        <!-- Post Header Info -->
-        <div class="post_entry-header_info with-thumbnail">
-            <!-- Author Avatar & Name -->
-            <img src="<%= url_for(theme.img.avatar) %>" class="avatar-img" width="44px" height="44px" alt="<%= config.author %>'s avatar">
-            <span class="name-span"><%= config.author %></span>
-        </div>
-
-        <!-- Custom thumbnail -->
-        <div class="post_thumbnail-custom">
-            <img src="<%= resource_url(post.thumbnail) %>" alt="<%= post.title %>" loading="lazy">
-    <% } %>
-        </div>
-
-    <!-- Post_entry Content -->
-    <div class="post_entry-content mdl-color-text--grey-600 mdl-card__supporting-text">
+<article class="post_entry-module mdl-card">
+    <%- partial('_partial/isolation-header', { post, entry: true }) %>
+    <div class="post_entry-content mdl-card__supporting-text">
         <!-- Post Title -->
-        <p class="post_entry-title">
-            <a href="<%= url_for(post.path) %>"><% if(pin) { %><span>[Top]</span><% } %><%= post.title %></a>
-        </p>
+        <h2 class="post_entry-title">
+            <a href="<%= url_for(post.path) %>"><% if(pin) { %><span>[<%= __('post.pinned') %>]</span><% } %><%= post.title %></a>
+        </h2>
 
         <!-- Post Excerpt -->
         <p class="post_entry-excerpt">
             <%= post_excerpt(post, theme.reading.entry_excerpt) %>
-            &nbsp;&nbsp;&nbsp;
             <span>
-                <a href="<%= url_for(post.path) %>" target="_self"><%= __('post.continue') %></a>
+                <a href="<%= url_for(post.path) %>"><%= __('post.continue') %></a>
             </span>
         </p>
 
@@ -49,25 +23,10 @@
         }) %>
     </div>
 
-    <!-- Post_entry Footer -->
     <div class="post_entry-footer">
-        <div class="post_entry-footer-border"></div>
-        <div class="post_entry-footer-info">
-            <div class="post_entry-footer-date">
-                <%= date(post.date, 'MMM DD, YYYY') %>
-            </div>
-            <div class="post_entry-footer-comment">
-                <% if(theme.comment.use === 'duoshuo') { %>
-                    <!-- Comment Number -->
-                    <span class="ds-thread-count" data-thread-key="<% theme.comment.duoshuo_thread_key_type === 'id' ? page.id : page.path %>" data-count-type="comments"></span>
-                <% } %>
-                <% if(theme.comment.use === 'changyan') { %>
-                    <!-- Comment Number -->
-                    <span class="post_entry-comment" >
-                            <span id = "sourceId::<%= theme.comment.changyan_thread_key_type === 'id' ? page.id : page.path  %>" class = "cy_cmt_count" ></span>条评论
-                    </span>
-                <% } %>
-            </div>
-        </div>
+        <time class="post_entry-footer-date" datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+        <% if (theme.comment.use === 'changyan') { %>
+        <span class="post_entry-comment"><span id="sourceId::<%= theme.comment.changyan_thread_key_type === 'id' ? post.id : post.path %>" class="cy_cmt_count"></span> <%= __('post.comments_unit') %></span>
+        <% } %>
     </div>
-</div>
+</article>

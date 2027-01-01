@@ -1,6 +1,7 @@
 sidebar:
     homepage: "首頁"
     archive: "過往"
+    archive_format: "YYYY年M月"
     article_num: "文章總數"
 collection:
     timeline: 時間線
@@ -33,7 +34,6 @@ share:
     toFacebook: "分享到 Facebook"
     toLinkedIn: "分享到 LinkedIn"
     toTelegram: "分享到 Telegram"
-    toGplus: "分享到 Google+"
     toWeibo: "分享到微博"
     toQQ: "分享到 QQ"
 title:

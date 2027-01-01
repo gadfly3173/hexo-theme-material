@@ -1,145 +1,27 @@
 <div class="mdl-mini-footer--left-section sns-list">
-    <!-- Twitter -->
-    <% if(theme.sns.twitter) { %>
-        <a href="<%= theme.sns.twitter %>" target="_blank">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-twitter">
-                <span class="visuallyhidden">Twitter</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- X -->
-    <% if(theme.sns.x) { %>
-        <a href="<%= theme.sns.x %>" target="_blank" rel="noopener noreferrer">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-x">
-                <span class="visuallyhidden">X</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- Facebook -->
-    <% if(theme.sns.facebook) { %>
-        <a href="<%= theme.sns.facebook %>" target="_blank">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-facebook">
-                <span class="visuallyhidden">Facebook</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- Google + -->
-    <% if(theme.sns.googleplus) { %>
-        <a href="<%= theme.sns.googleplus %>" target="_blank">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-gplus">
-                <span class="visuallyhidden">Google Plus</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- Weibo -->
-    <% if(theme.sns.weibo) { %>
-        <a href="<%= theme.sns.weibo %>" target="_blank">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-weibo">
-                <span class="visuallyhidden">Weibo</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- Instagram -->
-    <% if(theme.sns.instagram) { %>
-        <a href="<%= theme.sns.instagram %>" target="_blank">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-instagram">
-                <span class="visuallyhidden">Instagram</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- Tumblr -->
-    <% if(theme.sns.tumblr) { %>
-        <a href="<%= theme.sns.tumblr %>" target="_blank">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-tumblr">
-                <span class="visuallyhidden">Tumblr</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- Github -->
-    <% if(theme.sns.github) { %>
-        <a href="<%= theme.sns.github %>" target="_blank">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-github">
-                <span class="visuallyhidden">Github</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- Codeberg -->
-    <% if(theme.sns.codeberg) { %>
-        <a href="<%= theme.sns.codeberg %>" target="_blank" rel="noopener noreferrer">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-codeberg">
-                <span class="visuallyhidden">Codeberg</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- GitLab -->
-    <% if(theme.sns.gitlab) { %>
-        <a href="<%= theme.sns.gitlab %>" target="_blank" rel="noopener noreferrer">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-gitlab">
-                <span class="visuallyhidden">GitLab</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- LinkedIn -->
-    <% if(theme.sns.linkedin) { %>
-        <a href="<%= theme.sns.linkedin %>" target="_blank">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-linkedin">
-                <span class="visuallyhidden">LinkedIn</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- Zhihu -->
-    <% if(theme.sns.zhihu) { %>
-        <a href="<%= theme.sns.zhihu %>" target="_blank">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-zhihu">
-                <span class="visuallyhidden">Zhihu</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- Bilibili -->
-    <% if(theme.sns.bilibili) { %>
-        <a href="<%= theme.sns.bilibili %>" target="_blank">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-bilibili">
-                <span class="visuallyhidden">Bilibili</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- Telegram -->
-    <% if(theme.sns.telegram) { %>
-        <a href="<%= theme.sns.telegram %>" target="_blank">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-telegram">
-                <span class="visuallyhidden">Telegram</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- V2EX -->
-    <% if(theme.sns.v2ex) { %>
-        <a href="<%= theme.sns.v2ex %>" target="_blank">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-v2ex">
-                <span class="visuallyhidden">V2EX</span>
-            </button><!--
-     --></a>
-    <% } %>
-
-    <!-- Segmentfault -->
-    <% if(theme.sns.segmentfault) { %>
-        <a href="<%= theme.sns.segmentfault %>" target="_blank">
-            <button class="mdl-mini-footer--social-btn social-btn footer-sns-segmentfault">
-                <span class="visuallyhidden">Segmentfault</span>
-            </button><!--
-     --></a>
-    <% } %>
+    <%
+    const socials = [
+        ['twitter', 'twitter', 'Twitter'],
+        ['x', 'x', 'X'],
+        ['facebook', 'facebook', 'Facebook'],
+        ['googleplus', 'gplus', 'Google Plus'],
+        ['weibo', 'weibo', 'Weibo'],
+        ['instagram', 'instagram', 'Instagram'],
+        ['tumblr', 'tumblr', 'Tumblr'],
+        ['github', 'github', 'GitHub'],
+        ['codeberg', 'codeberg', 'Codeberg'],
+        ['gitlab', 'gitlab', 'GitLab'],
+        ['linkedin', 'linkedin', 'LinkedIn'],
+        ['zhihu', 'zhihu', 'Zhihu'],
+        ['bilibili', 'bilibili', 'Bilibili'],
+        ['telegram', 'telegram', 'Telegram'],
+        ['v2ex', 'v2ex', 'V2EX'],
+        ['segmentfault', 'segmentfault', 'SegmentFault']
+    ];
+    %>
+    <% socials.forEach(function(social) { const url = theme.sns[social[0]]; if (!url) return; %>
+    <a href="<%= url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= social[2] %>">
+        <span class="mdl-mini-footer--social-btn social-btn footer-sns-<%= social[1] %>" aria-hidden="true"></span>
+    </a>
+    <% }); %>
 </div>

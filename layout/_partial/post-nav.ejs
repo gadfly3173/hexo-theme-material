@@ -1,26 +1,15 @@
-<nav class="material-nav mdl-color-text--grey-50 mdl-cell mdl-cell--12-col">
-    <!-- Prev Nav -->
+<nav class="material-nav">
     <% if (page.prev) { %>
-        <a href="<%= url_for(page.prev.path) %>" id="post_nav-newer" class="prev-content">
-            <span class="mdl-button mdl-button--icon mdl-color--white mdl-color-text--grey-900" aria-hidden="true">
-                <i class="material-icons">arrow_back</i>
-            </span>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            <%= __('post.newer') %>
+        <a href="<%= url_for(page.prev.path) %>" id="post_nav-newer" class="prev-content" rel="prev" title="<%= page.prev.title || __('post.newer') %>">
+            <i class="material-icons" aria-hidden="true">arrow_back</i>
+            <span class="post-nav-title"><%= page.prev.title || __('post.newer') %></span>
         </a>
     <% } %>
 
-    <!-- Section Spacer -->
-    <div class="section-spacer"></div>
-
-    <!-- Next Nav -->
     <% if (page.next) { %>
-        <a href="<%= url_for(page.next.path) %>" id="post_nav-older" class="next-content">
-            <%= __('post.older') %>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            <span class="mdl-button mdl-button--icon mdl-color--white mdl-color-text--grey-900" aria-hidden="true">
-                <i class="material-icons">arrow_forward</i>
-            </span>
+        <a href="<%= url_for(page.next.path) %>" id="post_nav-older" class="next-content" rel="next" title="<%= page.next.title || __('post.older') %>">
+            <span class="post-nav-title"><%= page.next.title || __('post.older') %></span>
+            <i class="material-icons" aria-hidden="true">arrow_forward</i>
         </a>
     <% } %>
 </nav>

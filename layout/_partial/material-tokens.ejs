@@ -1,0 +1,32 @@
+<% const palettes = material_colors(theme); %>
+<% if (theme.default_theme_color === 'system') { %>
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="<%= palettes.dark.surface %>">
+<% } %>
+<meta name="theme-color" content="<%= theme.default_theme_color === 'dark' ? palettes.dark.surface : palettes.light.surface %>">
+<style id="material-color-tokens">
+    :root {
+        color-scheme: light;
+        <% for (const [role, value] of Object.entries(palettes.light)) { %>--md-sys-color-<%= role %>: <%= value %>;
+        <% } %>
+    }
+    html:has(body[data-theme='dark']) {
+        color-scheme: dark;
+    }
+    [data-theme='dark'] {
+        color-scheme: dark;
+        <% for (const [role, value] of Object.entries(palettes.dark)) { %>--md-sys-color-<%= role %>: <%= value %>;
+        <% } %>
+    }
+    <% if (theme.default_theme_color === 'system') { %>
+    @media (prefers-color-scheme: dark) {
+        html:has(body[data-theme='system']) {
+            color-scheme: dark;
+        }
+        [data-theme='system'] {
+            color-scheme: dark;
+            <% for (const [role, value] of Object.entries(palettes.dark)) { %>--md-sys-color-<%= role %>: <%= value %>;
+            <% } %>
+        }
+    }
+    <% } %>
+</style>

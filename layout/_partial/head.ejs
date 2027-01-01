@@ -6,17 +6,6 @@
         Version: 1.5.7 -->
     <script>
         window.materialVersion = "1.5.7"
-        // Delete localstorage with these tags
-        window.oldVersion = [
-            'codestartv1',
-            '1.3.4',
-            '1.4.0',
-            '1.4.0b1',
-            '1.5.0',
-            '1.5.2',
-            '1.5.5',
-            '1.5.6'
-        ]
     </script>
 
     <!-- dns prefetch -->
@@ -48,21 +37,15 @@
             title = __('title.tag') + ': ' + page.tag;
         }
     %>
-    <title>
-        <% if (title) { %>
-            <%= title + ' | ' %>
-        <% } %>
-        <%= config.title %>
-    </title>
+    <title><% if (title) { %><%= title + ' | ' %><% } %><%= config.title %></title>
 
     <!-- Favicons -->
-    <link rel="icon shortcut" type="image/ico" href="<%= url_for(theme.head.favicon) %>">
+    <link rel="icon" href="<%= url_for(theme.head.favicon) %>">
     <link rel="icon" href="<%= url_for(theme.head.high_res_favicon) %>">
 
     <meta name="format-detection" content="telephone=no"/>
     <meta name="description" itemprop="description" content="<% if(page.description) { %><%= page.description %><% } else if(page.excerpt){ %><%= strip_html(page.excerpt).trim() %><% } else if (config.description){ %><%= config.description %><% } %>">
     <meta name="keywords" content="<%= theme.head.keywords %><% if(page.tags && page.tags.each) { page.tags.each(function(tag) { %><%= ',' + tag.name %><% })} %>">
-    <meta name="theme-color" content="<%= theme.uiux.android_chrome_color %>">
 
     <!-- Disable Fucking Bloody Baidu Tranformation -->
     <meta http-equiv="Cache-Control" content="no-transform" />
@@ -81,35 +64,14 @@
     <!-- Import lsloader -->
     <%- themeScript('lsloader.js') %>
 
-    <!-- Import queue -->
-    <%- themeScript('queue.js') %>
+    <!-- The ligature icon font must win its race against first paint -->
+    <link rel="preload" href="<%= url_for('fonts/MaterialIcons-Regular.woff2') %>" as="font" type="font/woff2" crossorigin>
 
     <!-- Import CSS -->
-    <% if(theme.vendors.materialcdn) { %>
-        <%- cssLsload({path:(theme.vendors.materialcdn + '/css/material.css'),key:'material_css'}) %>
-        <!-- First-party styles must match the current templates and generated fingerprints. -->
-        <%- cssLsload({path:'css/style.css',key:'style_css'}) %>
-        <%- cssLsload({path:'css/style-dark.css',key:'style_dark_css'}) %>
-
-        <% if (theme.prettify.enable){ %>
-            <% if ( (is_post()) ) { %>
-                <%- cssLsload({path:(theme.vendors.materialcdn + '/css/prettify.css'),key:'prettify_css'}) %>
-                <%- cssLsload({path:(theme.vendors.materialcdn + '/css/prettify/' + theme.prettify.theme + '.css'),key:'prettify_theme'}) %>
-            <% } %>
-        <% } %>
-
-    <% } else { %>
-        <%- cssLsload({path:('css/material.css'),key:'material_css'}) %>
-        <%- cssLsload({path:('css/style.css'),key:'style_css'}) %>
-        <%- cssLsload({path:('css/style-dark.css'),key:'style_dark_css'}) %>
-
-        <% if (theme.prettify.enable){ %>
-            <% if ( (is_post()) ) { %>
-                <%- cssLsload({path:('css/prettify.css'),key:'prettify_css'}) %>
-                <%- cssLsload({path:('css/prettify/' + theme.prettify.theme + '.css'),key:'prettify_theme'}) %>
-            <% } %>
-        <% } %>
-
+    <%- partial('_partial/legacy-styles') %>
+    <% if (theme.prettify.enable && is_post()) { %>
+        <% const styles = theme.vendors.materialcdn ? theme.vendors.materialcdn + '/css/' : 'css/'; %>
+        <%- cssLsload(styles + 'prettify.css', styles + 'prettify/' + theme.prettify.theme + '.css') %>
     <% } %>
 
     <% if(theme.scheme === 'Isolation') { %>
@@ -123,6 +85,7 @@
     <% } %>
 
     <%- partial('_partial/config_css') %>
+    <%- cssLsload('css/material3.css') %>
 
     <!-- PrismJS -->
     <%- cssLsload('css/prism.tomorrow-night.full.min.css') %>
@@ -171,8 +134,8 @@
     <% if(page.tags && page.tags.each) { page.tags.each(function(tag){ %><meta property="og:article:tag" content="<%= tag.name %>"> <% })} %>
 
     <% if( (is_post()) ) { %>
-        <meta property="article:published_time" content="<%= page.date %>">
-        <meta property="article:modified_time" content="<%= page.updated %>">
+        <meta property="article:published_time" content="<%= date_xml(page.date) %>">
+        <meta property="article:modified_time" content="<%= date_xml(page.updated || page.date) %>">
     <% } %>
 
     <!-- The Twitter Card protocol -->

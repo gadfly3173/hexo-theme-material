@@ -6,7 +6,7 @@
         <!-- Single Gallery Page -->
         <%- partial('_widget/page-gallery') %>
     <% } else { %>
-        <body id="scheme-<%= theme.scheme %>" class="lazy" data-page-layout="<%= page.layout || 'index' %>" data-theme="<%= theme.default_theme_color %>" data-theme-mode="<%= theme.default_theme_color %>" data-default-theme="<%= theme.default_theme_color %>">
+        <body id="scheme-<%= theme.scheme %>" data-page-layout="<%= page.layout || 'index' %>" data-theme="<%= theme.default_theme_color %>" data-theme-mode="<%= theme.default_theme_color %>" data-default-theme="<%= theme.default_theme_color %>">
             <a class="skip-link" href="#main"><%= __('collection.skip_to_content') %></a>
             <%- themeScript('theme.js') %>
             <% if (theme.js_effect.particles !== false) { %>
@@ -14,6 +14,10 @@
             <%- jsLsload({path:'js/tiniballs.js',key:'tiniballs_js'}) %>
             <% } %>
             <div class="material-layout  mdl-js-layout has-drawer is-upgraded">
+                <% if(theme.scheme === 'Paradox') { %>
+                    <%- partial('_partial/app-bar') %>
+                    <%- partial('_partial/navigation-rail') %>
+                <% } %>
                 <% if(theme.scheme === 'Isolation') { %>
                     <!-- Isolation Header -->
                     <%- partial('_partial/isolate_info') %>
@@ -25,23 +29,19 @@
                     <!-- Top Anchor -->
                     <div id="top"></div>
 
-                    <% if(theme.scheme === 'Paradox') { %>
-                        <!-- Hamburger Button -->
-                        <button class="MD-burger-icon sidebar-toggle" aria-label="打开侧栏" aria-controls="sidebar" aria-expanded="false">
-                            <span id="MD-burger-id" class="MD-burger-layer"></span>
-                        </button>
-                    <% } %>
-
                     <%- body %>
 
-                    <% if(theme.scheme === 'Paradox') { %>
+                    <% if (theme.scheme === 'Paradox') { %>
                         <%- partial('_partial/sidebar') %>
+                        <% const showOutline = page.toc === true || (is_post() && page.toc !== false); %>
+                        <% const showTop = is_post() || is_home() || is_archive() || is_category() || is_tag() || page.totop === true; %>
+                        <% if (showOutline || showTop) { %>
+                            <div class="md3-reading-actions">
+                                <% if (showOutline) { %><%- partial('_partial/toc_button') %><% } %>
+                                <% if (showTop) { %><%- partial('_partial/footer_top') %><% } %>
+                            </div>
+                        <% } %>
                         <%- themeScript('navigation.js') %>
-                    <% } %>
-
-                    <% if( (theme.scheme === 'Paradox') && (is_post() || is_home() || is_archive() || is_category() || (page.totop === true) ) ) { %>
-                        <!-- Footer Top Button -->
-                        <%- partial('_partial/footer_top')  %>
                     <% } %>
 
                     <%- partial('_partial/footer') %>

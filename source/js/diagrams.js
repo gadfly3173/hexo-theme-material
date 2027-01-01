@@ -4,6 +4,8 @@
   if (!blocks.length) return;
   const sources = blocks.map(element => ({ element, source: element.textContent, visible: false }));
   const options = document.getElementById('material-diagrams');
+  const label = options.dataset.label || 'Diagram';
+  const errorMessage = options.dataset.error || 'Diagram could not be rendered; source code kept.';
   let library;
   let chain = Promise.resolve();
   let diagramId = 0;
@@ -40,11 +42,11 @@
         item.element.innerHTML = typeof result === 'string' ? result : result.svg;
       }
       item.element.setAttribute('role', 'img');
-      item.element.setAttribute('aria-label', '文章图表');
+      item.element.setAttribute('aria-label', label);
       item.element.title = '';
     } catch (error) {
       item.element.textContent = item.source;
-      item.element.title = '图表暂时无法渲染，已保留源码。';
+      item.element.title = errorMessage;
     }
   }
   function requestPaint(item) { chain = chain.then(() => paintDiagram(item)); }

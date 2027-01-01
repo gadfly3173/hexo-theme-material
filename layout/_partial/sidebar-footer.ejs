@@ -17,69 +17,22 @@ It will not impact the appearance and can give developers a lot of support :)
 
 <% if(theme.sidebar.footer.theme_switch===true) { %>
   <fieldset id="theme-color-switch-input" class="appearance-picker">
-    <legend>外观</legend>
+    <legend><%= __('misc.appearance') %></legend>
     <div class="appearance-options">
-      <% [['light', '浅色'], ['dark', '深色'], ['system', '跟随系统']].forEach(function(choice) { %>
+      <% [['light', 'misc.light'], ['dark', 'misc.dark'], ['system', 'misc.system']].forEach(function(choice) { %>
         <label class="appearance-choice">
           <input type="radio" name="material-appearance" value="<%= choice[0] %>" <%- choice[0] === theme.default_theme_color ? 'checked' : '' %>>
-          <span class="appearance-choice-label"><%= choice[1] %></span>
+          <span class="appearance-choice-label"><%= __(choice[1]) %></span>
         </label>
       <% }); %>
     </div>
   </fieldset>
-  <script>
-    document.querySelectorAll('[name="material-appearance"]').forEach(function(input) {
-      input.checked = input.value === document.body.dataset.themeMode;
-    });
-    document.getElementById('theme-color-switch-input').addEventListener('change', function (event) {
-      window.materialTheme.setMode(event.target.value);
-    });
-  </script>
 <% } %>
 
 <!-- Theme Material -->
 <% if(theme.sidebar.footer.theme===true) { %>
-  <a href="https://github.com/gadfly3173/hexo-theme-material" class="sidebar-footer-text-a" target="_blank">
-    <div class="sidebar-text mdl-button mdl-js-button mdl-js-ripple-effect sidebar-footer-text-div"
-      data-upgraded=",MaterialButton,MaterialRipple">
-      <%= __('misc.theme') %> - Material
-        <span class="sidebar-badge badge-circle">i</span>
-    </div>
+  <a href="https://github.com/gadfly3173/hexo-theme-material" class="sidebar-footer-text-a" target="_blank" rel="noopener noreferrer">
+    <%= __('misc.theme') %> - Material
+    <span class="sidebar-badge" aria-hidden="true">i</span>
   </a>
-  <% } %>
-
-<!-- Help & Support -->
-<!--
-<% if(theme.sidebar.footer.support === true) { %>
-    <a href="mailto:ibh@live.com" class="sidebar-footer-text-a">
-        <div class="sidebar-text mdl-button mdl-js-button mdl-js-ripple-effect sidebar-footer-text-div" data-upgraded=",MaterialButton,MaterialRipple">
-        <%= __('sidebar.help') %>
-        <span class="mdl-button__ripple-container">
-          <span class="mdl-ripple"></span>
-        </span>
-      </div>
-    </a>
 <% } %>
--->
-
-<!-- Feedback -->
-<!--
-<% if(theme.sidebar.footer.feedback === true) { %>
-    <a href="https://github.com/gadfly3173/hexo-theme-material/issues" target="_blank" class="sidebar-footer-text-a">
-        <div class="sidebar-text mdl-button mdl-js-button mdl-js-ripple-effect sidebar-footer-text-div" data-upgraded=",MaterialButton,MaterialRipple">
-        <%= __('sidebar.feedback') %>
-        <span class="mdl-button__ripple-container"><span class="mdl-ripple"></span></span></div>
-    </a>
-<% } %>
--->
-
-<!-- About Theme -->
-<!--
-<% if(theme.sidebar.footer.material === true) { %>
-    <a href="https://github.com/gadfly3173/hexo-theme-material" target="_blank" class="sidebar-footer-text-a">
-        <div class="sidebar-text mdl-button mdl-js-button mdl-js-ripple-effect sidebar-footer-text-div" data-upgraded=",MaterialButton,MaterialRipple">
-             <%= __('sidebar.about_theme') %>
-            <span class="mdl-button__ripple-container"><span class="mdl-ripple"></span></span></div>
-    </a>
-<% } %>
--->

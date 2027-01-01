@@ -1,4 +1,15 @@
+sidebar:
+    homepage: "Home"
+    archive: "Archives"
+    archive_format: "MMMM YYYY"
+    article_num: "Number of articles"
 collection:
+    primary_navigation: Primary navigation
+    latest_posts: Latest posts
+    search_articles: Search articles
+    searching: Searching…
+    search_empty: No matching posts.
+    search_error: Search index failed to load. Type again or focus the search box to retry.
     timeline: Timeline
     tags: Tags
     links: Friends
@@ -9,7 +20,63 @@ collection:
     empty_posts: No posts yet.
     empty_tags: No tags yet.
     empty_links: No friends yet.
+    empty_gallery: No pictures yet. Check back later.
     previous_page: Previous page
+    pagination: Pagination
+    page_number: 'Page %d'
+    page_status: 'Page %d of %d'
     next_page: Next page
     back_to_top: Back to top
     skip_to_content: Skip to content
+post:
+    share: Share article
+    outline: Table of contents
+    comments: Comments
+    tags: Article tags
+    visitor: "Visitors"
+    views: "Views"
+    continue: "Read more"
+    older: "Older"
+    newer: "Newer"
+    qrcode: "Read this article on other devices"
+    comments_load_button: "Read Comments (Make sure disq.us, disquscdn.com and disqus.com can load properly)"
+    permalink: "Link to this article: "
+    pinned: "Top"
+    comments_unit: "comments"
+share:
+    article_rss: "Article RSS"
+    comment_rss: "Comment RSS"
+    toTwitter: "Share to Twitter"
+    toFacebook: "Share to Facebook"
+    toLinkedIn: "Share to LinkedIn"
+    toTelegram: "Share to Telegram"
+    toWeibo: "Share to Weibo"
+    toQQ: "Share to QQ"
+title:
+    category: "Categories"
+    tag: "Tag"
+gallery:
+    name: "Name"
+    email: "Email"
+    message: "Message"
+    send: "Send"
+    reset: "Reset"
+misc:
+    home: "Home"
+    theme: "Theme"
+    open_navigation: Open navigation
+    close_navigation: Close navigation
+    toggle_theme: Toggle light and dark mode
+    close: Close
+    pages: Site pages
+    more: More options
+    appearance: Appearance
+    light: Light
+    dark: Dark
+    system: System
+    site_navigation: Site navigation
+    daily_pic: Daily image
+    qrcode: QR code
+    close_panel: Close panel
+    diagram: Article diagram
+    diagram_error: "Diagram could not be rendered; source code kept."

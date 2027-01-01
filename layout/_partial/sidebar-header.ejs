@@ -1,24 +1,25 @@
-<div class="sidebar-header header-cover" style="background-image: url(<%= url_for(theme.img.sidebar_header) %>);">
-    <!-- Top bar -->
-    <div class="top-bar"></div>
-
-    <!-- Sidebar toggle button -->
-    <button type="button" aria-label="关闭侧栏" aria-controls="sidebar" aria-expanded="false" class="sidebar-toggle mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" style="display: initial;" data-upgraded=",MaterialButton,MaterialRipple">
-        <i class="material-icons">clear_all</i>
-        <span class="mdl-button__ripple-container">
-            <span class="mdl-ripple">
-            </span>
-        </span>
+<div class="sidebar-header"<% if (theme.img.sidebar_header) { %> style="--sidebar-image: url('<%= resource_url(theme.img.sidebar_header) %>')"<% } %>>
+    <button type="button" aria-label="<%= __('misc.close_navigation') %>" aria-controls="sidebar" aria-expanded="false" class="sidebar-toggle mdl-button mdl-js-button mdl-button--icon">
+        <i class="material-icons" aria-hidden="true">close</i>
     </button>
-
-    <!-- Sidebar Avatar -->
     <div class="sidebar-image">
-        <img src="<%= url_for(theme.img.avatar) %>" alt="<%= config.author %>'s avatar">
+        <img src="<%= resource_url(theme.img.avatar) %>" data-fallback-src="<%= resource_url('img/avatar.png') %>" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc" alt="" width="40" height="40">
     </div>
-
-    <!-- Sidebar Email -->
-    <a data-toggle="dropdown" class="sidebar-brand" href="#settings-dropdown">
-        <%= theme.sns.email %>
-        <b class="caret"></b>
-    </a>
+    <div class="md3-drawer-identity">
+        <strong><%= config.author %></strong>
+        <% const contacts = Object.entries(theme.sidebar.dropdown || {}); %>
+        <% if (contacts.length) { %>
+        <details name="sidebar">
+            <summary><%= theme.sns.email || config.author %></summary>
+            <% for (const [name, item] of contacts) { %>
+            <a href="<%= url_for(item.link || '#') %>" target="_blank" rel="noopener noreferrer">
+                <% if (item.icon) { %><i class="material-icons" aria-hidden="true"><%= item.icon %></i><% } %>
+                <%= name %>
+            </a>
+            <% } %>
+        </details>
+        <% } else if (theme.sns.email) { %>
+        <span><%= theme.sns.email %></span>
+        <% } %>
+    </div>
 </div>

@@ -7,7 +7,8 @@
   let index;
   let timer;
   let revision = 0;
-  const region = input.closest('.mdl-textfield') || input.form || input;
+  const region = input.form || input;
+  const messages = { searching: results.dataset.searching, empty: results.dataset.empty, error: results.dataset.error };
 
   function showStatus(message) {
     const status = document.createElement('p');
@@ -62,9 +63,8 @@
     clearTimeout(timer);
     const current = ++revision;
     const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    results.replaceChildren();
     if (!words.length) { hideResults(); return; }
-    showStatus('正在搜索…');
+    showStatus(messages.searching);
     try {
       const entries = await fetchIndex();
       if (current !== revision) return;
@@ -92,9 +92,9 @@
         if (list.childElementCount >= 50) break;
       }
       if (list.childElementCount) { results.replaceChildren(list); results.hidden = false; }
-      else showStatus('没有找到相关文章。');
+      else showStatus(messages.empty);
     } catch (error) {
-      if (current === revision) showStatus('搜索索引加载失败，请重新输入或聚焦后重试。');
+      if (current === revision) showStatus(messages.error);
     }
   }
   input.addEventListener('input', () => {
@@ -107,13 +107,21 @@
     if (input.value.trim()) showMatches();
     else {
       const current = ++revision;
-      fetchIndex().catch(() => { if (current === revision) showStatus('搜索索引加载失败，请重新聚焦后重试。'); });
+      fetchIndex().catch(() => { if (current === revision) showStatus(messages.error); });
     }
   });
   input.addEventListener('click', () => { if (results.hidden && input.value.trim()) showMatches(); });
-  input.addEventListener('keydown', event => { if (event.key === 'Escape') hideResults(); });
+  function dismissSearch(event) {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    // Focus may restart a search, so cancel pending results after returning to the field.
+    input.focus();
+    hideResults();
+  }
+  input.addEventListener('keydown', dismissSearch);
+  results.addEventListener('keydown', dismissSearch);
   for (const name of ['click', 'focusin']) document.addEventListener(name, event => {
     if (!region.contains(event.target) && !results.contains(event.target)) hideResults();
   });
-  input.form?.addEventListener('submit', event => { event.preventDefault(); clearTimeout(timer); showMatches(); });
+  input.form?.addEventListener('submit', event => { event.preventDefault(); showMatches(); });
 }());

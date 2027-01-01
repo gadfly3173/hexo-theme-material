@@ -1,0 +1,8 @@
+<style id="material-legacy-styles">
+    /* Isolate the old layout rules so component styles no longer fight ID selectors. */
+    @layer material-priority, material-legacy;
+    @import url("<%= theme.vendors.materialcdn ? theme.vendors.materialcdn + '/css/material.css' : asset_url('css/material.css') %>") layer(material-legacy);
+    @import url("<%= asset_url('css/style.css') %>") layer(material-legacy);
+    @import url("<%= asset_url('css/style-dark.css') %>") layer(material-legacy);
+    <% if (page.layout === 'gallery') { %>@import url("<%= asset_url('css/gallery.min.css') %>") layer(material-legacy);<% } %>
+</style>

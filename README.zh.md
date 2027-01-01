@@ -17,6 +17,8 @@
 
 [English](./README.md) | 简体中文
 
+当前版本的设计与配色配置见 [Material Design 3](./MATERIAL3.md)。
+
 
 ## 目录
 
@@ -120,7 +122,7 @@ npm ci
 npm run check
 ```
 
-检查包含 EJS 模板、YAML、第一方 JavaScript 及 45 项回归，并检查核心逻辑覆盖率。ESLint 10 使用 `eslint.config.cjs` 配置。`npm run lint` 只检查；`npm run lint:fix` 明确执行自动修复。
+检查包含 EJS 模板、YAML、第一方 JavaScript 及回归测试，并检查核心逻辑覆盖率。ESLint 10 使用 `eslint.config.cjs` 配置。`npm run lint` 只检查；`npm run lint:fix` 明确执行自动修复。
 
 主题 Actions 位于 `.github/workflows/check.yml`，用于独立主题仓库。整体复制主题时请包含隐藏文件，无需复制博客站点的配置、文章或根目录工具。实际博客的构建及浏览器回归由站点项目单独执行。
 

@@ -1,29 +1,20 @@
 <%
-const articleUrl = absolute_url(page.path).replace(/index\.html$/, '');
-const picture = absolute_url(theme.head.favicon);
-const targets = [
-    ['weibo', 'toWeibo', 'https://service.weibo.com/share/share.php', { appkey: '', title: page.title, url: articleUrl, pic: picture, searchPic: false, style: 'simple' }],
-    ['twitter', 'toTwitter', 'https://twitter.com/intent/tweet', { text: page.title, url: articleUrl, via: config.author }],
-    ['facebook', 'toFacebook', 'https://www.facebook.com/sharer/sharer.php', { u: articleUrl }],
-    ['googleplus', 'toGplus', 'https://plus.google.com/share', { url: articleUrl }],
-    ['linkedin', 'toLinkedIn', 'https://www.linkedin.com/shareArticle', { mini: true, url: articleUrl, title: page.title }],
-    ['qq', 'toQQ', 'https://connect.qq.com/widget/shareqq/index.html', { site: config.title, title: page.title, summary: config.description, pics: picture, url: articleUrl }],
-    ['telegram', 'toTelegram', 'https://telegram.me/share/url', { url: articleUrl, text: page.title }]
-];
+const shares = partial('_partial/share-links', { shareUrl: absolute_url(page.path).replace(/index\.html$/, ''), shareTitle: page.title }).trim();
+const showViews = theme.busuanzi.enable && theme.busuanzi.post_pv;
 %>
-<button id="article-fuctions-share-button" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" aria-label="分享文章">
+<% if (shares || theme.leancloud.enable || showViews) { %>
+<button type="button" id="article-functions-share-button" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" aria-label="<%= __('post.share') %>">
     <i class="material-icons" aria-hidden="true">share</i>
 </button>
-<ul class="mdl-menu mdl-menu--bottom-right mdl-js-menu mdl-js-ripple-effect" for="article-fuctions-share-button">
+<ul id="article-share-menu" class="md3-popover md3-menu" data-menu-for="article-functions-share-button" role="menu" aria-label="<%= __('post.share') %>" hidden>
     <% if(theme.leancloud.enable === true) { %>
-        <li class="mdl-menu__item" disabled><%- partial('_widget/leancloud-views_num') %></li>
+        <li class="md3-menu-status" role="none"><%- partial('_widget/leancloud-views_num') %></li>
     <% } %>
-    <% if(theme.busuanzi.enable === true && theme.busuanzi.post_pv === true) { %>
-        <li class="mdl-menu__item" disabled>
+    <% if(showViews) { %>
+        <li class="md3-menu-status" role="none">
             <span id="busuanzi_container_page_pv"><span id="busuanzi_value_page_pv"></span>&nbsp;<%= __('post.views') %></span>
         </li>
     <% } %>
-    <% targets.forEach(function(target) { if(theme.sns_share[target[0]] !== true) return; %>
-        <li><a class="post_share-link mdl-menu__item" href="<%= share_url(target[2], target[3]) %>" target="_blank" rel="noopener noreferrer"><%= __('share.' + target[1]) %></a></li>
-    <% }); %>
+    <%- shares %>
 </ul>
+<% } %>

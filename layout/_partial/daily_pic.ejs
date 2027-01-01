@@ -1,33 +1,10 @@
-<!-- Daily pic -->
-<div class="mdl-card <% if(theme.card_elevation) { %><%= 'mdl-shadow--' + theme.card_elevation + 'dp' %><% } %> daily-pic mdl-cell mdl-cell--8-col index-top-block">
-
-    <!-- Pic & Slogan -->
-    <div id="daily-pic-container" class="mdl-card__media mdl-color-text--grey-50">
-        <script>
-          document.getElementById('daily-pic-container').style.backgroundImage =
-            'url(' + <%- json_script(url_for(theme.img.daily_pic)) %> + ')';
-        </script>
-        <p class="index-top-block-slogan">
-          <a href="<%= theme.url.daily_pic %>">
-          <% if(theme.uiux.slogan) { %>
-              <% if(Array.isArray(theme.uiux.slogan)) { %>
-                  <%- theme.uiux.slogan.join('<br>') %>
-              <% } else { %>
-                  <%- theme.uiux.slogan %>
-              <% } %>
-          <% } %>
-          </a>
-        </p>
-    </div>
-
-    <!-- Avatar & Name -->
-    <div class="mdl-card__supporting-text meta mdl-color-text--grey-600">
-        <!-- Author Avatar -->
-        <div id="author-avatar">
-            <img src="<%= url_for(theme.img.avatar) %>" width="32px" height="32px" alt="avatar">
-        </div>
-        <div>
-            <strong><%= config.author %></strong>
-        </div>
+<div class="daily-pic">
+    <a id="daily-pic-container" href="<%= resource_url(theme.url.daily_pic || '#') %>" aria-label="<%= __('misc.daily_pic') %>"></a>
+    <script>
+        document.getElementById('daily-pic-container').style.backgroundImage =
+            'url(' + <%- json_script(resource_url(theme.img.daily_pic)) %> + '), url(' + <%- json_script(resource_url('img/daily_pic.jpg')) %> + ')';
+    </script>
+    <div class="index-top-block-slogan">
+        <% if (theme.uiux.slogan) { %><%- Array.isArray(theme.uiux.slogan) ? theme.uiux.slogan.join('<br>') : theme.uiux.slogan %><% } %>
     </div>
 </div>

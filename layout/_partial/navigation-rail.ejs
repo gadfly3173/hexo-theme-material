@@ -1,0 +1,17 @@
+<%
+const destinations = [];
+if (theme.sidebar.homepage.use) destinations.push({ label: __('sidebar.homepage'), link: config.root, icon: theme.sidebar.homepage.icon || 'home', active: is_home() });
+if (theme.sidebar.archives.use) destinations.push({ label: __('sidebar.archive'), link: url_for(config.archive_dir + '/'), icon: theme.sidebar.archives.icon || 'inbox', active: is_archive() });
+for (const [label, item] of Object.entries(theme.sidebar.pages || {}).slice(0, 3)) {
+    const link = item.link || '#';
+    destinations.push({ label, link: url_for(link), icon: item.icon || 'article', active: is_current(link, true) });
+}
+%>
+<nav class="md3-navigation-rail" aria-label="<%= __('collection.primary_navigation') %>">
+    <% destinations.forEach(item => { %>
+    <a class="md3-rail-destination" href="<%= item.link %>"<% if (item.active) { %> aria-current="page"<% } %>>
+        <span class="md3-rail-indicator"><i class="material-icons" aria-hidden="true"><%= item.icon %></i></span>
+        <span><%= item.label %></span>
+    </a>
+    <% }); %>
+</nav>

@@ -1,4 +1,3 @@
-<%- cssLsload('css/collections.css') %>
 <%
 const tags = (site.tags.toArray ? site.tags.toArray() : Array.from(site.tags)).sort((left, right) => left.name.localeCompare(right.name));
 const counts = tags.map(tag => tag.length);
@@ -12,7 +11,7 @@ const maximum = Math.max(...counts);
     </header>
     <% if (!tags.length) { %><p class="collection-empty"><%= __('collection.empty_tags') %></p><% } %>
     <% if (tags.length) { %>
-    <ul class="tag-cloud-list mdl-shadow--2dp" role="list">
+    <ul class="tag-cloud-list" role="list">
         <% tags.forEach(function(tag) { %>
         <% const weight = maximum === minimum ? 0.5 : Math.log(tag.length / minimum) / Math.log(maximum / minimum); %>
         <li><a class="tag-cloud-link" style="--tag-weight:<%= weight.toFixed(3) %>" href="<%= url_for(tag.path) %>"><span><%= tag.name %></span><span class="tag-cloud-count"><%= tag.length %></span></a></li>

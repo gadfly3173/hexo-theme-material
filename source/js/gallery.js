@@ -25,78 +25,71 @@
     }
     viewport.scrollTop(0);
     $('form').placeholder();
-    const panels = $('.panel');
-    panels.each(function () {
-      const panel = $(this);
-      const trigger = $(`[href="#${panel.attr('id')}"]`);
-      panel.prop('inert', true);
-      $('<button type="button" class="closer" aria-label="关闭信息面板" />').appendTo(panel).on('click', () => panel.trigger('---hide'));
-      panel.on('click', event => event.stopPropagation())
-        .on('---toggle', () => panel.triggerHandler(panel.hasClass('active') ? '---hide' : '---show'))
-        .on('---show', () => {
-          if (body.hasClass('content-active')) panels.trigger('---hide');
-          panel.prop('inert', false);
-          panel.addClass('active');
-          trigger.addClass('active');
-          trigger.attr('aria-expanded', 'true');
-          body.addClass('content-active');
-          panel.find('.closer').trigger('focus');
-        }).on('---hide', () => {
-          if (panel[0].contains(document.activeElement)) trigger.first().trigger('focus');
-          panel.prop('inert', true);
-          panel.removeClass('active');
-          trigger.removeClass('active');
-          trigger.attr('aria-expanded', 'false');
-          body.removeClass('content-active');
-        });
-      trigger.attr('aria-expanded', 'false').on('click', event => {
-        event.preventDefault();
-        event.stopPropagation();
-        panel.trigger('---toggle');
-      });
-    });
-    body.on('click', event => {
-      if (!body.hasClass('content-active')) return;
-      event.preventDefault();
-      event.stopPropagation();
-      panels.trigger('---hide');
-    });
-    viewport.on('keyup', event => {
-      if (event.key === 'Escape' && body.hasClass('content-active')) {
-        event.preventDefault();
-        panels.trigger('---hide');
-      }
-    });
-    $('#footer .copyright').each(function () {
-      const copyright = $(this);
-      const original = copyright.parent();
-      const narrow = original.parent().children().last();
-      skel.on('+medium', () => copyright.appendTo(narrow)).on('-medium', () => copyright.appendTo(original));
-    });
     const gallery = $('#main');
-    gallery.children('.thumb').each(function () {
-      const thumbnail = $(this);
-      const image = thumbnail.find('.image');
-      const picture = image.children('img');
-      if (!image.length) return;
-      const position = picture.data('position');
-      if (position) picture.css('object-position', position);
-      if (skel.vars.IEVersion < 11) thumbnail.css('cursor', 'pointer').on('click', () => image.trigger('click'));
-    });
+    const panel = document.getElementById('footer');
+    if (panel) {
+      const trigger = document.querySelector('#header [href="#footer"]');
+      const close = panel.querySelector('.closer');
+      function setPanelOpen(open) {
+        gallery.prop('inert', open);
+        panel.inert = !open;
+        panel.classList.toggle('active', open);
+        trigger.classList.toggle('active', open);
+        trigger.setAttribute('aria-expanded', String(open));
+        body.toggleClass('content-active', open);
+        if (open) panel.scrollTop = 0;
+        (open ? close : trigger).focus();
+      }
+      trigger.addEventListener('click', event => {
+        event.preventDefault();
+        setPanelOpen(panel.inert);
+      });
+      close.addEventListener('click', () => setPanelOpen(false));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !panel.inert) setPanelOpen(false);
+      });
+      document.addEventListener('click', event => {
+        if (!panel.inert && !panel.contains(event.target) && !trigger.contains(event.target)) setPanelOpen(false);
+      });
+    }
+    let opener;
+    const photos = gallery.find('.thumb > a.image');
+    const links = photos.toArray().map(photo => photo.getAttribute('href'));
     gallery.poptrox({
       baseZIndex: 20000,
       caption(image) {
         return image.nextAll().toArray().map(element => element.outerHTML).join('');
       },
       fadeSpeed: reducedMotion ? 0 : 300,
-      onPopupClose: () => body.removeClass('modal-active'),
-      onPopupOpen: () => body.addClass('modal-active'),
+      onPopupClose() {
+        body.removeClass('modal-active');
+        document.getElementById('wrapper').inert = false;
+        opener?.focus({ preventScroll: true });
+      },
+      onPopupOpen() {
+        opener = document.activeElement;
+        body.addClass('modal-active');
+        document.getElementById('wrapper').inert = true;
+      },
       overlayOpacity: 0, popupCloserText: '', popupHeight: 150, popupLoaderText: '',
       popupSpeed: reducedMotion ? 0 : 300, popupWidth: 150,
       selector: '.thumb > a.image', usePopupCaption: true, usePopupCloser: true,
       usePopupDefaultStyling: false, usePopupForceClose: true, usePopupLoader: true,
       usePopupNav: true, windowMargin: 50
     });
+    // Poptrox removes href and forces outline:0, which makes the links unreachable by keyboard.
+    photos.attr('href', index => links[index]).css('outline', '');
+    // Poptrox creates a span and only shows the popup after the opening fade.
+    const popup = $('.poptrox-popup');
+    const closePhoto = popup.find('.closer').attr({ role: 'button', tabindex: 0, 'aria-label': document.body.dataset.closeLabel });
+    closePhoto.on('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        event.stopPropagation();
+        closePhoto.trigger('click');
+      }
+    });
+    popup.on('poptrox_switch', () => closePhoto.trigger('focus'));
     skel.on('-xsmall', () => { gallery[0]._poptrox.windowMargin = 50; })
       .on('+xsmall', () => { gallery[0]._poptrox.windowMargin = 0; });
   });

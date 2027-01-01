@@ -1,0 +1,16 @@
+<%
+const picture = absolute_url(theme.head.favicon);
+const targets = [
+    ['weibo', 'toWeibo', 'https://service.weibo.com/share/share.php', { appkey: '', title: shareTitle, url: shareUrl, pic: picture, searchPic: false, style: 'simple' }],
+    ['twitter', 'toTwitter', 'https://twitter.com/intent/tweet', { text: shareTitle, url: shareUrl, via: config.author }],
+    ['facebook', 'toFacebook', 'https://www.facebook.com/sharer/sharer.php', { u: shareUrl }],
+    ['linkedin', 'toLinkedIn', 'https://www.linkedin.com/shareArticle', { mini: true, url: shareUrl, title: shareTitle }],
+    ['qq', 'toQQ', 'https://connect.qq.com/widget/shareqq/index.html', { site: config.title, title: shareTitle, summary: config.description, pics: picture, url: shareUrl }],
+    ['telegram', 'toTelegram', 'https://telegram.me/share/url', { url: shareUrl, text: shareTitle }]
+];
+%>
+<% for (const [service, label, destination, params] of targets) { %>
+    <% if (theme.sns_share[service] === true) { %>
+    <li role="none"><a class="md3-menu-item" role="menuitem" href="<%= share_url(destination, params) %>" target="_blank" rel="noopener noreferrer"><%= __('share.' + label) %></a></li>
+    <% } %>
+<% } %>

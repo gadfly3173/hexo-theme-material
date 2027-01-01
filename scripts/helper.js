@@ -4,12 +4,19 @@ const path = require('node:path');
 const resourceUrl = require('./lib/resource_url');
 const jsonScript = require('./lib/json_script');
 
-for (const [name, file] of Object.entries({ jsHex: 'js_hex', jsLsload: 'js_lsload', cssLsload: 'css_lsload', asset_url: 'asset_url' })) {
+const assetHelpers = {
+  jsHex: require('./lib/js_hex'),
+  jsLsload: require('./lib/js_lsload'),
+  cssLsload: require('./lib/css_lsload'),
+  asset_url: require('./lib/asset_url')
+};
+for (const [name, helper] of Object.entries(assetHelpers)) {
   hexo.extend.helper.register(name, function (...args) {
-    return require(`./lib/${file}`).apply(hexo, args);
+    return helper.apply(hexo, args);
   });
 }
 hexo.extend.helper.register('json_script', jsonScript);
+hexo.extend.helper.register('material_colors', require('./lib/material_colors'));
 hexo.extend.helper.register('post_excerpt', require('./lib/post_excerpt'));
 hexo.extend.helper.register('thumbnail_url', require('./lib/thumbnail_url'));
 hexo.extend.helper.register('share_url', require('./lib/share_url'));

@@ -33,6 +33,11 @@ scheme: Paradox
 # Appearance: light | dark | system
 default_theme_color: dark
 
+# Material Design 3 generates both appearances from a single brand color.
+material_design:
+    # Leave empty to follow uiux.theme_color; accepts #RRGGBB or #RGB.
+    seed_color:
+
 # UI & UX: slogan, color, effect
 uiux:
     slogan: "Hi, nice to meet you"
@@ -46,7 +51,6 @@ uiux:
 
 # JS Effect Switches
 js_effect:
-    fade: true
     smoothscroll: false
     # Respect reduced motion and pause while the page is hidden.
     particles: true
@@ -87,17 +91,14 @@ img:
 # Custom Fonts
 #    family: the font-family which will be used in the theme
 #    use: uri of fonts host.
-#        Available value: google | baomitu | ustc | custom | catnet
+#        Available value: local | google | baomitu | ustc | custom | catnet
 #        - When you set as 'custom', you should fill in the value of 'custom_font_host', which should be a mirror of google fonts.
 #        - If you have setup your custom font-family, don't forget to add style tag with @font-face or link.tag with font css
 #          to /source/data/head.yml as custom code, to load custom font files.
 fonts:
     family: Roboto, "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial, sans-serif
-    use: google
+    use: local
     custom_font_host:
-
-# Card Elevation Level
-card_elevation: 2
 
 # Copyright
 # Specify the date when the site was setup.
@@ -193,7 +194,6 @@ sns:
 sns_share:
     twitter: true
     facebook: true
-    googleplus: true
     weibo: true
     linkedin: false
     qq: false
@@ -228,9 +228,6 @@ sidebar:
     footer:
         divider: true
         theme: true
-        support: false
-        feedback: false
-        material: false
         theme_switch: true
 
 
@@ -245,7 +242,7 @@ sidebar:
 # If you want to use valine,you should get the app_id and app_key from https://leancloud.cn ,more setting please see https://valine.js.org
 comment:
     use: disqus
-    shortname: # duoshuo or disqus shortname
+    shortname: # Disqus shortname
     changyan_appid:
     changyan_conf:
     changyan_thread_key_type: path
@@ -332,5 +329,3 @@ vendors:
     mathjax:
     # Prettify r298 (only prettify.js)
     prettify:
-    # Material Icons 3.0.1
-    material_icons:

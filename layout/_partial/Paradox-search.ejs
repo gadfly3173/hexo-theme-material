@@ -1,44 +1,9 @@
-<% if( theme.search.use === 'google' ) { %>
-    <!-- Google -->
-    <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable" method="post" action="">
-        <label id="search-label" class="mdl-button mdl-js-ripple-effect mdl-js-button mdl-button--fab mdl-color--accent mdl-shadow--4dp" for="search">
-            <i class="material-icons mdl-color-text--white" role="presentation">search</i>
-        </label>
-
-        <form autocomplete="off" id="search-form" method="get" action="//google.com/search" accept-charset="UTF-8" class="mdl-textfield__expandable-holder" target="_blank">
-            <input class="mdl-textfield__input search-input" type="search" name="q" id="search" placeholder="">
-            <label id="search-form-label" class="mdl-textfield__label" for="search"></label>
-
-            <input type="hidden" name="sitesearch" value="<%= config.url %>">
-        </form>
-    </div>
-<% } %>
-
-<% if( theme.search.use === 'swiftype' ) { %>
-    <!-- Swiftype -->
-    <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable" method="post" action="">
-        <label id="search-label" class="mdl-button mdl-js-ripple-effect mdl-js-button mdl-button--fab mdl-color--accent mdl-shadow--4dp" for="search">
-            <i class="material-icons mdl-color-text--white" role="presentation">search</i>
-        </label>
-
-        <form autocomplete="off" id="search-form" class="mdl-textfield__expandable-holder" action="">
-            <input class="mdl-textfield__input search-input st-default-search-input" type="text" name="q" id="search">
-            <label id="search-form-label" class="mdl-textfield__label" for="search"></label>
-        </form>
-    </div>
-<% } %>
-
-<% if( theme.search.use === 'local' ) { %>
-    <!-- Local -->
-    <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable" method="post" action="">
-        <label id="search-label" class="mdl-button mdl-js-ripple-effect mdl-js-button mdl-button--fab mdl-color--accent mdl-shadow--4dp" for="search">
-            <i class="material-icons mdl-color-text--white" role="presentation">search</i>
-        </label>
-
-        <form autocomplete="off" id="search-form" class="mdl-textfield__expandable-holder">
-            <input type="search" aria-label="搜索文章" aria-controls="local-search-result" data-search-url="<%= url_for(config.search?.path || 'search.xml') %>" id="search" class="form-control mdl-textfield__input search-input" name="q" results="0" placeholder=""/>
-            <label id="search-form-label" class="mdl-textfield__label" for="search"></label>
-            <div id="local-search-result" role="status" aria-live="polite" hidden></div>
-        </form>
-    </div>
+<% const searchProvider = theme.search.use; %>
+<% if (['local', 'google', 'swiftype'].includes(searchProvider)) { %>
+<form id="search-form" role="search" autocomplete="off"<% if (searchProvider === 'google') { %> action="https://google.com/search" method="get" target="_blank" rel="noopener noreferrer"<% } %>>
+    <label id="search-label" for="search"><i class="material-icons" aria-hidden="true">search</i><span class="visuallyhidden"><%= __('collection.search_articles') %></span></label>
+    <input id="search" class="search-input<%= searchProvider === 'swiftype' ? ' st-default-search-input' : '' %>" type="search" name="q" placeholder="<%= __('collection.search_articles') %>"<% if (searchProvider === 'local') { %> aria-controls="local-search-result" data-search-url="<%= resource_url(config.search?.path || 'search.xml') %>"<% } %>>
+    <% if (searchProvider === 'google') { %><input type="hidden" name="sitesearch" value="<%= config.url %>"><% } %>
+    <% if (searchProvider === 'local') { %><div id="local-search-result" role="status" aria-live="polite" data-searching="<%= __('collection.searching') %>" data-empty="<%= __('collection.search_empty') %>" data-error="<%= __('collection.search_error') %>" hidden></div><% } %>
+</form>
 <% } %>

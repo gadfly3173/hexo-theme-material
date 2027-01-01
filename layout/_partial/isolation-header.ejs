@@ -1,0 +1,9 @@
+<div class="post-header_info">
+    <img src="<%= resource_url(theme.img.avatar) %>" data-fallback-src="<%= resource_url('img/avatar.png') %>" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc" class="avatar-img" width="32" height="32" alt="">
+    <span><%= config.author %></span>
+</div>
+<% if (post.thumbnail) { %>
+<div class="post_thumbnail-custom">
+    <img src="<%= resource_url(post.thumbnail) %>" alt="" width="800" height="192" <% if (entry) { %>loading="lazy"<% } else { %>fetchpriority="high"<% } %>>
+</div>
+<% } %>

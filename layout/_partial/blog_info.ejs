@@ -1,119 +1,40 @@
-<!-- Blog info -->
-<div class="mdl-card <% if(theme.card_elevation) { %><%= 'mdl-shadow--' + theme.card_elevation + 'dp' %><% } %> something-else mdl-cell mdl-cell--8-col mdl-cell--4-col-desktop index-top-block">
-
-    <!-- Search -->
-    <%- partial('_partial/Paradox-search') %>
-
-    <!-- LOGO -->
-    <div class="something-else-logo mdl-color--white mdl-color-text--grey-600">
-        <a href="<%= theme.url.logo || '#' %>" target="_blank">
-            <img src="<%= url_for(theme.img.logo) %>" alt="logo" />
+<%- partial('_partial/Paradox-search') %>
+<section class="md3-profile">
+    <div class="md3-profile-identity">
+        <a class="md3-profile-logo" href="<%= resource_url(theme.url.logo || '') %>" aria-label="<%= config.title %>">
+            <img class="md3-avatar" src="<%= resource_url(theme.img.logo) %>" alt="" width="40" height="40">
         </a>
+        <div><h2><%= config.author %></h2><p><%= config.title %></p></div>
     </div>
-
-    <!-- Infomation -->
-    <div class="mdl-card__supporting-text meta meta--fill mdl-color-text--grey-600">
-        <!-- Blog Title -->
-        <div>
-            <strong><%= config.title %></strong>
-        </div>
-        <div class="section-spacer"></div>
-
-        <!-- Pages -->
-        <button id="show-pages-button" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
-            <i class="material-icons" role="presentation">view_carousel</i>
-            <span class="visuallyhidden">Pages</span>
+    <%
+    const pages = Object.entries(theme.sidebar.pages || {});
+    const shares = partial('_partial/share-links', { shareUrl: absolute_url(''), shareTitle: config.title }).trim();
+    const showVisitors = theme.busuanzi.enable && theme.busuanzi.all_site_uv;
+    %>
+    <div class="md3-profile-actions">
+        <% if (pages.length) { %>
+        <button type="button" id="show-pages-button" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" aria-label="<%= __('misc.pages') %>">
+            <i class="material-icons" aria-hidden="true">view_carousel</i>
         </button>
-        <ul class="mdl-menu mdl-js-menu mdl-menu--bottom-right" for="show-pages-button">
-            <% for (var i in theme.sidebar.pages) { %>
-                <a class="index_share-link" href="<%= url_for(theme.sidebar.pages[i].link || '#') %>" title="<%= i %>">
-                    <li class="mdl-menu__item mdl-js-ripple-effect">
-                        <%= i %>
-                    </li>
-                </a>
+        <ul id="site-pages-menu" class="md3-popover md3-menu" data-menu-for="show-pages-button" role="menu" aria-label="<%= __('misc.pages') %>" hidden>
+            <% for (const [name, item] of pages) { %>
+            <li role="none"><a class="md3-menu-item" role="menuitem" href="<%= url_for(item.link || '#') %>"><%= name %></a></li>
             <% } %>
         </ul>
-
-        <!-- Menu -->
-        <button id="menubtn" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
-            <i class="material-icons" role="presentation">more_vert</i>
-            <span class="visuallyhidden">show menu</span>
+        <% } %>
+        <% if (shares || theme.url.rss || showVisitors) { %>
+        <button type="button" id="menubtn" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" aria-label="<%= __('misc.more') %>">
+            <i class="material-icons" aria-hidden="true">more_vert</i>
         </button>
-        <ul class="mdl-menu mdl-js-menu mdl-menu--bottom-right" for="menubtn">
-            <% if(theme.busuanzi.all_site_uv === true) { %>
-                <!-- All Site UV -->
-                <a class="index_share-link" href="#">
-                    <li class="mdl-menu__item mdl-js-ripple-effect">
-                        <span id="busuanzi_container_site_uv">
-                            <span id="busuanzi_value_site_uv"></span>&nbsp;<%= __('post.views') %>
-                        </span>
-                    </li>
-                </a>
+        <ul id="site-share-menu" class="md3-popover md3-menu" data-menu-for="menubtn" role="menu" aria-label="<%= __('misc.more') %>" hidden>
+            <% if (showVisitors) { %>
+            <li class="md3-menu-status" role="none"><span id="busuanzi_container_site_uv"><span id="busuanzi_value_site_uv"></span>&nbsp;<%= __('post.views') %></span></li>
             <% } %>
-
-            <% if(theme.url.rss) { %>
-                <a class="index_share-link" href="<%= theme.url.rss || '#' %>">
-                    <li class="mdl-menu__item mdl-js-ripple-effect">
-                        <%= __('share.article_rss') %>
-                    </li>
-                </a>
+            <% if (theme.url.rss) { %>
+            <li role="none"><a class="md3-menu-item" role="menuitem" href="<%= resource_url(theme.url.rss) %>"><%= __('share.article_rss') %></a></li>
             <% } %>
-
-            <% if(theme.sns_share.weibo === true) { %>
-                <a class="index_share-link" href="http://service.weibo.com/share/share.php?appkey=&title=<%= config.title %>&url=<%- config.url %>&pic=<%- absolute_url(theme.head.favicon) %>&searchPic=false&style=simple" target="_blank">
-                    <li class="mdl-menu__item mdl-js-ripple-effect">
-                        <%= __('share.toWeibo') %>
-                    </li>
-                </a>
-            <% } %>
-
-            <% if(theme.sns_share.twitter === true) { %>
-                <a class="index_share-link" href="https://twitter.com/intent/tweet?text=<%= config.title %>&url=<%- config.url %>&via=<%= config.author %>" target="_blank">
-                    <li class="mdl-menu__item mdl-js-ripple-effect">
-                        <%= __('share.toTwitter') %>
-                    </li>
-                </a>
-            <% } %>
-
-            <% if(theme.sns_share.facebook === true) { %>
-                <a class="index_share-link" href="https://www.facebook.com/sharer/sharer.php?u=<%= config.url %>" target="_blank">
-                    <li class="mdl-menu__item mdl-js-ripple-effect">
-                        <%= __('share.toFacebook') %>
-                    </li>
-                </a>
-            <% } %>
-
-            <% if(theme.sns_share.googleplus === true) { %>
-                <a class="index_share-link" href="https://plus.google.com/share?url=<%- config.url %>" target="_blank">
-                    <li class="mdl-menu__item mdl-js-ripple-effect">
-                        <%= __('share.toGplus') %>
-                    </li>
-                </a>
-            <% } %>
-
-            <% if(theme.sns_share.linkedin === true) { %>
-                <a class="index_share-link" href="https://www.linkedin.com/shareArticle?mini=true&url=<%- config.url %>&title=<%= config.title %>" target="_blank">
-                    <li class="mdl-menu__item mdl-js-ripple-effect">
-                        <%= __('share.toLinkedIn') %>
-                    </li>
-                </a>
-            <% } %>
-
-            <% if(theme.sns_share.qq === true) { %>
-                <a class="post_share-link" href="http://connect.qq.com/widget/shareqq/index.html?site=<%= config.title %>&title=<%= config.title %>&summary=<%= config.description %>&pics=<%- absolute_url(theme.head.favicon) %>&url=<%- config.url %>" target="_blank">
-                    <li class="mdl-menu__item">
-                        <%= __('share.toQQ') %>
-                    </li>
-                </a>
-            <% } %>
-
-            <% if(theme.sns_share.telegram === true) { %>
-                <a class="post_share-link" href="https://telegram.me/share/url?url=<%- config.url %>&text=<%= config.title %>" target="_blank">
-                    <li class="mdl-menu__item">
-                        <%= __('share.toTelegram') %>
-                    </li>
-                </a>
-            <% } %>
+            <%- shares %>
         </ul>
+        <% } %>
     </div>
-</div>
+</section>

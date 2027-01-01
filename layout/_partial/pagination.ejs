@@ -1,0 +1,39 @@
+<%
+const currentPage = page.current;
+const totalPages = page.total;
+const windowStart = Math.max(1, Math.min(currentPage - 1, totalPages - 2));
+const visiblePages = totalPages <= 7
+    ? Array.from({ length: totalPages }, (_, index) => index + 1)
+    : Array.from(new Set([1, totalPages, windowStart, windowStart + 1, windowStart + 2])).sort((left, right) => left - right);
+const pageHref = number => url_for(number === 1 ? page.base || '' : (page.base || '') + config.pagination_dir + '/' + number + '/');
+%>
+<nav class="md3-pagination" aria-label="<%= __('collection.pagination') %>">
+    <div class="md3-pagination-group">
+        <% if (currentPage > 1) { %>
+        <a class="md3-pagination-control md3-icon-button" href="<%= pageHref(currentPage - 1) %>" rel="prev" aria-label="<%= __('collection.previous_page') %>"><i class="material-icons" aria-hidden="true">arrow_back</i></a>
+        <% } else { %>
+        <span class="md3-pagination-control md3-icon-button" role="link" aria-disabled="true" aria-label="<%= __('collection.previous_page') %>"><i class="material-icons" aria-hidden="true">arrow_back</i></span>
+        <% } %>
+        <span class="md3-pagination-summary">
+            <span aria-hidden="true"><%= currentPage %> / <%= totalPages %></span>
+            <span class="visuallyhidden" aria-current="page"><%= __('collection.page_status', currentPage, totalPages) %></span>
+        </span>
+        <div class="md3-pagination-pages">
+            <% visiblePages.forEach(function(number, index) { %>
+                <% if (index > 0 && number - visiblePages[index - 1] > 1) { %>
+                <span class="md3-pagination-ellipsis" aria-hidden="true">&hellip;</span>
+                <% } %>
+                <% if (number === currentPage) { %>
+                <span class="md3-page-button" aria-current="page" aria-label="<%= __('collection.page_number', number) %>"><span class="md3-page-label"><%= number %></span></span>
+                <% } else { %>
+                <a class="md3-page-button" href="<%= pageHref(number) %>" aria-label="<%= __('collection.page_number', number) %>"><span class="md3-page-label"><%= number %></span></a>
+                <% } %>
+            <% }); %>
+        </div>
+        <% if (currentPage < totalPages) { %>
+        <a class="md3-pagination-control md3-icon-button" href="<%= pageHref(currentPage + 1) %>" rel="next" aria-label="<%= __('collection.next_page') %>"><i class="material-icons" aria-hidden="true">arrow_forward</i></a>
+        <% } else { %>
+        <span class="md3-pagination-control md3-icon-button" role="link" aria-disabled="true" aria-label="<%= __('collection.next_page') %>"><i class="material-icons" aria-hidden="true">arrow_forward</i></span>
+        <% } %>
+    </div>
+</nav>

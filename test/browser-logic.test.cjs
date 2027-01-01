@@ -57,8 +57,43 @@ test('saved choice and unavailable storage never prevent theme initialization', 
   }
 });
 
+test('appearance shortcuts update their icon, browser chrome and saved choice together', () => {
+  const dom = visit('<button data-theme-toggle><i class="material-icons"></i></button>');
+  const { document } = dom.window;
+  const meta = document.createElement('meta');
+  meta.name = 'theme-color';
+  document.head.append(meta);
+  document.body.style.setProperty('--md-sys-color-surface', '#f5fafb');
+  dom.run('theme.js');
+  let changes = 0;
+  document.addEventListener('material:themechange', () => changes++);
+  document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
+  assert.equal(changes, 0);
+  const icon = document.querySelector('[data-theme-toggle] i');
+  assert.equal(icon.textContent, 'light_mode');
+  icon.click();
+  assert.equal(document.body.dataset.theme, 'light');
+  assert.equal(meta.content, '#f5fafb');
+  assert.equal(changes, 1);
+  assert.equal(icon.textContent, 'dark_mode');
+  assert.equal(dom.window.localStorage.getItem('theme-color'), 'light');
+  icon.click();
+  assert.equal(document.body.dataset.theme, 'dark');
+  assert.equal(icon.textContent, 'light_mode');
+  dom.window.close();
+});
+
+test('drawer selection recognizes subdirectory pages and ignores dropdown and external links', () => {
+  const dom = visit('<aside id="sidebar"><a href="/blog/index.html">Home</a><a href="#">Expand</a><a href="#settings">Settings</a><a href="https://other.example/blog/">External</a><a href="/blog/tags/">Tags</a></aside>');
+  dom.run('navigation.js');
+  const current = dom.window.document.querySelectorAll('[aria-current="page"]');
+  assert.equal(current.length, 1);
+  assert.equal(current[0].textContent, 'Home');
+  dom.window.close();
+});
+
 test('search caches focus requests, handles literal special characters, and escapes result markup', async () => {
-  const dom = visit('<form><input id="search" data-search-url="/blog/search.xml"></form><div id="local-search-result"></div>');
+  const dom = visit('<form><input id="search" data-search-url="/blog/search.xml"></form><div id="local-search-result" data-searching="Searching…" data-empty="No matches." data-error="Search failed."></div>');
   let requests = 0;
   dom.window.fetch = async () => {
     requests++;
@@ -85,7 +120,7 @@ test('search caches focus requests, handles literal special characters, and esca
   input.value = 'missing';
   input.dispatchEvent(new dom.window.Event('input'));
   await delay(210);
-  assert.match(results.textContent, /没有找到/);
+  assert.match(results.textContent, /No matches/);
   input.value = '';
   input.dispatchEvent(new dom.window.Event('input'));
   assert.equal(results.textContent, '');
@@ -93,7 +128,7 @@ test('search caches focus requests, handles literal special characters, and esca
 });
 
 test('search retries failed and malformed indexes and ignores stale responses', async () => {
-  const dom = visit('<input id="search" data-search-url="/search.xml"><div id="local-search-result"></div>');
+  const dom = visit('<input id="search" data-search-url="/search.xml"><div id="local-search-result" data-searching="Searching…" data-empty="No matches." data-error="Search failed."></div>');
   let requests = 0;
   let release;
   dom.window.fetch = async () => {
@@ -109,7 +144,7 @@ test('search retries failed and malformed indexes and ignores stale responses', 
   for (let i = 0; i < 2; i++) {
     input.dispatchEvent(new dom.window.Event('focus'));
     await delay(10);
-    assert.match(results.textContent, /加载失败/);
+    assert.match(results.textContent, /Search failed/);
   }
   input.value = 'word';
   input.dispatchEvent(new dom.window.Event('focus'));
@@ -124,7 +159,7 @@ test('search retries failed and malformed indexes and ignores stale responses', 
 });
 
 test('search dismissal cancels late responses and resumes cached results while ignoring malformed links', async () => {
-  const dom = visit('<div class="mdl-textfield"><form><input id="search" data-search-url="/search.xml"><div id="local-search-result" hidden></div></form></div><button id="outside">Outside</button>');
+  const dom = visit('<div class="mdl-textfield"><form><input id="search" data-search-url="/search.xml"><div id="local-search-result" data-searching="Searching…" data-empty="No matches." data-error="Search failed." hidden></div></form></div><button id="outside">Outside</button>');
   let release;
   dom.window.fetch = async () => {
     await new Promise(resolve => { release = resolve; });
@@ -261,7 +296,7 @@ test('downloads overlap while execution keeps dependency order', () => {
 });
 
 test('diagrams preserve source and repaint when the theme changes', async () => {
-  const dom = visit('<script id="material-diagrams" data-src="/mermaid.js"></script><pre class="language-mermaid"><code>graph LR\nA-->B</code></pre>');
+  const dom = visit('<script id="material-diagrams" data-src="/mermaid.js" data-label="Diagram" data-error="Diagram source kept."></script><pre class="language-mermaid"><code>graph LR\nA-->B</code></pre>');
   let observed;
   dom.window.IntersectionObserver = class {
     constructor(callback) { this.callback = callback; observed = this; }
@@ -284,6 +319,7 @@ test('diagrams preserve source and repaint when the theme changes', async () => 
   observed.callback([{ target: observed.element, isIntersecting: true }]);
   await delay(20);
   assert.equal(paints, 1);
+  assert.equal(observed.element.getAttribute('aria-label'), 'Diagram');
   dom.window.document.body.dataset.theme = 'dark';
   dom.window.document.dispatchEvent(new dom.window.CustomEvent('material:themechange'));
   await delay(20);
@@ -294,13 +330,13 @@ test('diagrams preserve source and repaint when the theme changes', async () => 
 });
 
 test('missing diagram library leaves readable source and can retry after a theme change', async () => {
-  const dom = visit('<script id="material-diagrams" data-src="/mermaid.js"></script><pre><code class="language-mermaid">graph LR; A-->B</code></pre>');
+  const dom = visit('<script id="material-diagrams" data-src="/mermaid.js" data-label="Diagram" data-error="Diagram source kept."></script><pre><code class="language-mermaid">graph LR; A-->B</code></pre>');
   dom.window.document.head.append = script => script.onerror();
   dom.run('diagrams.js');
   await delay(20);
   const code = dom.window.document.querySelector('code');
   assert.equal(code.textContent, 'graph LR; A-->B');
-  assert.match(code.title, /保留源码/);
+  assert.equal(code.title, 'Diagram source kept.');
   dom.window.document.head.append = script => {
     dom.window.mermaid = { initialize() {}, mermaidAPI: { render: async () => ({ svg: '<svg></svg>' }) } };
     script.onload();
@@ -344,7 +380,7 @@ test('particles pause for reduced motion and background tabs and resize without 
 });
 
 test('sidebar controls and Escape work before external libraries finish loading', () => {
-  const dom = visit('<button class="MD-burger-icon sidebar-toggle"><span id="MD-burger-id"></span></button><aside id="sidebar"><button class="sidebar-toggle">Close</button><a href="/last">Last</a></aside><div class="sidebar-overlay"></div>');
+  const dom = visit('<button class="md3-icon-button sidebar-toggle">Open</button><aside id="sidebar"><button class="sidebar-toggle">Close</button><a href="/last">Last</a></aside><div class="sidebar-overlay"></div>');
   dom.run('navigation.js');
   const open = dom.window.document.querySelector('button');
   const sidebar = dom.window.document.querySelector('aside');
